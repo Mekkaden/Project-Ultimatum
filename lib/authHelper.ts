@@ -66,7 +66,9 @@ export function isUserAllowedIn(user: User | null): boolean {
 export async function signInWithGoogle(): Promise<UserCredential> {
   if (Capacitor.isNativePlatform()) {
     const { FirebaseAuthentication } = await import("@capacitor-firebase/authentication");
-    const result = await FirebaseAuthentication.signInWithGoogle();
+    const result = await FirebaseAuthentication.signInWithGoogle({
+      useCredentialManager: false,
+    });
 
     let idToken = result.credential?.idToken || (result as any)?.idToken;
     if (!idToken) {
