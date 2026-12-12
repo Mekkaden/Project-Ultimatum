@@ -683,7 +683,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                 {
                   id: "cardio" as const,
                   title: "Cardio",
-                  subtitle: hasCardio ? "Zone 2 & HIIT" : "Tap to setup",
+                  subtitle: mounted && hasCardio ? "Zone 2 & HIIT" : "Tap to setup",
                   icon: Heart,
                 },
                 {
@@ -695,7 +695,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                 {
                   id: "flexibility" as const,
                   title: "Flexibility",
-                  subtitle: hasFlex ? flexTier : "Tap to setup",
+                  subtitle: mounted && hasFlex ? flexTier : "Tap to setup",
                   icon: Accessibility,
                 },
               ];
@@ -973,8 +973,8 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                               {completedCount}
                               <span className="text-sm font-medium text-white/40">/{timelineDays.length}</span>
                             </div>
-                            <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/45 mt-1.5">
-                              {campaign?.id === "custom-code-split" ? "Edit Custom Split" : "Split Library"}
+                            <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/45 mt-1.5" suppressHydrationWarning>
+                              {mounted && campaign?.id === "custom-code-split" ? "Edit Custom Split" : "Split Library"}
                             </div>
                           </>
                         )}
