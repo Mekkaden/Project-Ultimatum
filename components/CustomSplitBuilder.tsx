@@ -504,10 +504,7 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
 
         {/* Protocol Builder Header */}
         <div className="mb-6 border border-white/10 bg-white/[0.03] px-5 py-4 rounded-2xl">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
-            <h2 className="text-white font-semibold uppercase tracking-[0.25em] text-[11px]">Custom Protocol</h2>
-          </div>
+          <h2 className="text-white font-semibold uppercase tracking-[0.25em] text-[11px] mb-1.5">Custom Protocol</h2>
           <p className="text-white/50 text-xs leading-relaxed font-light">
             Construct your off-grid split. Add training or rest days, assign exercises, and deploy.
           </p>
