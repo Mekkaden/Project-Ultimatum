@@ -12,13 +12,14 @@ export default function GlobalNav() {
   const pathname = usePathname();
   const router = useRouter();
   
-  const [isOffline, setIsOffline] = useState(() => (typeof navigator === "undefined" ? false : !navigator.onLine));
+  const [isOffline, setIsOffline] = useState(false);
   // While typing, the keyboard owns the bottom of the screen. The tab bar is
   // pinned there, so it would otherwise sit on the keys and on the field being
   // edited (and its spacer would keep reserving space it no longer needs).
   const keyboardOpen = useKeyboardOpen();
 
   useEffect(() => {
+    setIsOffline(!navigator.onLine);
     const handleOnline = () => setIsOffline(false);
     const handleOffline = () => setIsOffline(true);
     
