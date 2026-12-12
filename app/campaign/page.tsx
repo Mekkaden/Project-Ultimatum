@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { montserrat } from "@/app/fonts";
 import { useRouter } from "next/navigation";
-import { Lock, CheckCircle2, Play, ChevronRight, X, AlertTriangle, Dumbbell, Heart, LogOut, Loader2, Info, BookOpen, PlayCircle, Settings, CheckSquare, Accessibility, Activity, RefreshCw, Layers, CalendarRange } from "lucide-react";
+import { Lock, CheckCircle2, Play, ChevronRight, ChevronLeft, X, AlertTriangle, Dumbbell, Heart, LogOut, Loader2, Info, BookOpen, PlayCircle, Settings, CheckSquare, Accessibility, Activity, RefreshCw, Layers, CalendarRange, SkipForward } from "lucide-react";
 import { useOfflineSession } from "../../lib/useOfflineSession";
 
 import { CAMPAIGN_5_DAY, CAMPAIGN_CUSTOM, WorkoutDay, Campaign } from "../../lib/workout-data";
@@ -84,6 +84,8 @@ export default function CampaignPage() {
   const [cloudSyncWarning, setCloudSyncWarning] = useState(false);
   const [retryingSync, setRetryingSync] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [protocolCardIndex, setProtocolCardIndex] = useState(0);
   const router = useRouter();
 
   // Read the cloud-sync warning flag set by the auth flow (save/hydration failure).
@@ -293,6 +295,13 @@ export default function CampaignPage() {
     routineMode === "flexibility" && !hasFlex ? [] : displayCampaign.days;
   const todaysIndex =
     timelineDays.length > 0 ? Math.min(Math.max(displayCursor, 0), timelineDays.length - 1) : -1;
+
+  // Keep the visible hero deck card aligned whenever Up Next or mode changes.
+  useEffect(() => {
+    if (todaysIndex >= 0) {
+      setDeckIndex(todaysIndex);
+    }
+  }, [todaysIndex, routineMode]);
   const todaysDay = todaysIndex >= 0 ? timelineDays[todaysIndex] : null;
   const todaysComplete = mounted && todaysDay
     ? isDayComplete(todaysDay, todaysIndex, displayScope, todayISO())
@@ -432,6 +441,20 @@ export default function CampaignPage() {
       setCurrentDayIndex(0);
       writeCampaignDay("resistance", 0);
     }
+    setDeckIndex(0);
+  };
+
+  const handleSkipToday = () => {
+    if (timelineDays.length <= 1) return;
+    const nextIdx = (todaysIndex + 1) % timelineDays.length;
+    if (routineMode === "flexibility") {
+      setFlexDayIndex(nextIdx);
+      writeCampaignDay("flexibility", nextIdx);
+    } else {
+      setCurrentDayIndex(nextIdx);
+      writeCampaignDay("resistance", nextIdx);
+    }
+    setDeckIndex(nextIdx);
   };
 
   const handleCustomDeploy = (deployedCampaign: Campaign) => {
@@ -489,16 +512,17 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
     <main className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${montserrat.className}`}>
       
       {/* Cinematic Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <motion.img 
           key={routineMode}
-          initial={{ opacity: 0.3 }}
-          animate={{ opacity: 0.3 }}
+          initial={{ opacity: 0.45 }}
+          animate={{ opacity: 0.45 }}
           transition={{ duration: 0 }}
           src={routineMode === "cardio" ? "/new%20images/cardio2.jpg" : routineMode === "habits" ? "/NEWCOVERS/habits-bg-v2.png" : routineMode === "flexibility" ? "/leopard5343.jpg" : "/new%20images/routinemain.jpg"} 
-          className="w-full h-full object-cover object-[center_65%] grayscale-[60%]"
+          className="w-full h-full object-cover object-[center_65%] grayscale-[55%] blur-[22px] scale-110"
+          style={{ transform: "translateZ(0)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/90"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/95"></div>
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col relative z-10">
@@ -592,66 +616,26 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
           />
         ) : (
           <>
-            {/* Header & Mode Toggle */}
-            <div className="mb-12 text-center md:text-left flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-              <div>
-                <div className="text-sm font-bold tracking-[0.3em] uppercase text-neutral-500 mb-2 mt-4 md:mt-0">
-                  Active Directive
-                </div>
-                <h1 className="text-2xl md:text-4xl font-black uppercase tracking-wider mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.195)]">
-                  {routineMode === "resistance" ? (
-                    displayCampaign.title.match(/\(([^)]+)\)/) ? displayCampaign.title.match(/\(([^)]+)\)/)?.[1] : (displayCampaign.title.includes(':') ? displayCampaign.title.split(':')[1].trim() : displayCampaign.title)
-                  ) : routineMode === "cardio" ? "Cardio Protocol" : routineMode === "flexibility" ? "Flexibility Protocol" : "Daily Protocol"}
-                </h1>
+            {/* Minimal Top Header */}
+            <div className="mb-8 text-center flex flex-col items-center gap-3">
+              <div className="text-[10px] font-semibold tracking-[0.32em] uppercase text-white/45 mt-2">
+                Active Directive
               </div>
+              <h1 className="text-2xl md:text-3xl font-bold uppercase tracking-[0.14em] text-white">
+                {routineMode === "resistance" ? (
+                  displayCampaign.title.match(/\(([^)]+)\)/) ? displayCampaign.title.match(/\(([^)]+)\)/)?.[1] : (displayCampaign.title.includes(':') ? displayCampaign.title.split(':')[1].trim() : displayCampaign.title)
+                ) : routineMode === "cardio" ? "Cardio Protocol" : routineMode === "flexibility" ? "Flexibility Protocol" : "Daily Protocol"}
+              </h1>
 
-              {/* Mode Toggle Switch */}
-              <div className="flex bg-black/40 backdrop-blur-md p-1 rounded-full border border-white/10 self-center md:self-auto w-full md:w-auto max-w-[350px]">
+              {routineMode !== "resistance" && (
                 <button
                   onClick={() => setRoutineMode("resistance")}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 outline-none focus:outline-none ${
-                    routineMode === "resistance"
-                      ? "bg-white text-black shadow-sm"
-                      : "text-neutral-500 hover:text-white hover:bg-white/5"
-                  }`}
+                  className="mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75 hover:bg-white/10 hover:text-white transition-colors"
                 >
-                  <Dumbbell size={14} />
-                  <span className="hidden md:inline">Weights</span>
+                  <ChevronLeft size={13} />
+                  Back to Routine
                 </button>
-                <button
-                  onClick={() => setRoutineMode("cardio")}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 outline-none focus:outline-none ${
-                    routineMode === "cardio"
-                      ? "bg-[#ff3333] text-white shadow-sm"
-                      : "text-neutral-500 hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  <Heart size={14} />
-                  <span className="hidden md:inline">Cardio</span>
-                </button>
-                <button
-                  onClick={() => setRoutineMode("habits")}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 outline-none focus:outline-none ${
-                    routineMode === "habits"
-                      ? "bg-[#e4fcaf] text-black shadow-sm"
-                      : "text-neutral-500 hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  <CheckSquare size={14} />
-                  <span className="hidden md:inline">Habits</span>
-                </button>
-                <button
-                  onClick={() => setRoutineMode("flexibility")}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 outline-none focus:outline-none ${
-                    routineMode === "flexibility"
-                      ? "bg-[#3366ff] text-white shadow-sm"
-                      : "text-neutral-500 hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  <Accessibility size={14} />
-                  <span className="hidden md:inline">Flex</span>
-                </button>
-              </div>
+              )}
             </div>
 
         {/* Content based on Mode */}
@@ -685,171 +669,334 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                 <EmptyProtocolState title="Flexibility Inactive" description="You did not configure a flexibility protocol during setup. Reconfigure your directive to unlock this." onConfigure={() => { setConfigModalMode("flexibility"); setIsConfigModalOpen(true); }} />
               )
             )}
-            {/* The current day, promoted to the top of the page. No auto-scroll:
-                the day being trained is simply the first thing the user sees. */}
-            {todaysDay && (
-                <div className="max-w-xl mx-auto w-full px-4 pt-2 pb-1 relative z-10">
-                  <div className="flex items-center justify-between mb-2 px-1">
-                    <span className="text-[9px] font-black uppercase tracking-[0.25em] text-neutral-500">
-                      Up Next
-                    </span>
-                    <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-600">
-                      Day {todaysDay.dayNumber} / {timelineDays.length}
-                    </span>
-                  </div>
-                  <motion.button
-                    key={`current-${todaysDay.id}`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.22 }}
-                    onClick={() => openDay(todaysIndex)}
-                    className="w-full text-left relative overflow-hidden rounded-3xl md:rounded-[2rem] border border-white/25 bg-gradient-to-br from-neutral-800 to-neutral-900 p-5 md:p-6 shadow-[0_0_30px_rgba(255,255,255,0.05)] hover:border-white/40 transition-all active:scale-[0.995]"
-                  >
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="flex flex-col items-center justify-center min-w-[50px] border-r border-neutral-700/60 pr-4">
-                        <span className="text-[9px] font-bold tracking-widest uppercase mb-1 text-neutral-400">DAY</span>
-                        <span className="text-2xl font-black leading-none text-white">{todaysDay.dayNumber}</span>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-sm md:text-base font-black uppercase tracking-wider leading-tight text-white">
-                          {todaysDay.title}
-                        </h3>
-                        <div className="mt-2 text-[10px] font-bold tracking-wider uppercase text-neutral-400" suppressHydrationWarning>
-                          {todaysDay.isRestDay
-                            ? "CNS Recovery"
-                            : `${todaysDay.exercises.reduce((sum, ex) => sum + ex.sets, 0)} Working Sets`}
-                          {todaysComplete && <span className="text-emerald-400"> · Done</span>}
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white text-black shrink-0">
-                        <Play size={16} fill="currentColor" />
-                      </div>
-                    </div>
-                    <div className="mt-5 pt-4 border-t border-white/10">
-                      <span className="block w-full py-3.5 bg-white text-black text-center font-black uppercase tracking-[0.2em] text-xs rounded-full" suppressHydrationWarning>
-                        {todaysComplete ? "Train Again" : "Get Started"}
-                      </span>
-                    </div>
-                  </motion.button>
-                </div>
-            )}
+            {/* HERO STACKED SWIPEABLE WORKOUT DECK */}
+            {timelineDays.length > 0 && (() => {
+              const safeIdx = Math.min(Math.max(deckIndex, 0), timelineDays.length - 1);
+              const activeDay = timelineDays[safeIdx];
+              const isUpNext = safeIdx === todaysIndex;
+              const isDoneToday = mounted && isDayComplete(activeDay, safeIdx, displayScope, todayISO());
+              const completedCount = mounted
+                ? timelineDays.filter((d, i) => isDayComplete(d, i, displayScope, todayISO())).length
+                : 0;
+              const workingSets = activeDay.exercises.reduce((sum, ex) => sum + ex.sets, 0);
+              const protocols = [
+                {
+                  id: "cardio" as const,
+                  title: "Cardio",
+                  subtitle: hasCardio ? "Zone 2 & HIIT" : "Tap to setup",
+                  icon: Heart,
+                },
+                {
+                  id: "habits" as const,
+                  title: "Daily",
+                  subtitle: "Habits & Protocol",
+                  icon: CheckSquare,
+                },
+                {
+                  id: "flexibility" as const,
+                  title: "Flexibility",
+                  subtitle: hasFlex ? flexTier : "Tap to setup",
+                  icon: Accessibility,
+                },
+              ];
+              const activeProto = protocols[protocolCardIndex];
+              const ProtoIcon = activeProto.icon;
 
-            {/* Divider: everything above is "what to do now", everything below
-                is the full split. */}
-            <div className="max-w-xl mx-auto w-full px-4 pt-7 pb-1 relative z-10">
-              <div className="h-px w-full bg-gradient-to-r from-transparent via-neutral-700 to-transparent" />
-              <div className="flex items-center justify-center gap-2 mt-4">
-                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-neutral-500">
-                  Your Split
-                </span>
-                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-600" suppressHydrationWarning>
-                  · {mounted ? timelineDays.filter((d, i) => isDayComplete(d, i, displayScope, todayISO())).length : 0}/{timelineDays.length} done
-                </span>
-              </div>
-            </div>
+              const goPrevDay = () => {
+                setDeckIndex((prev) => (prev - 1 + timelineDays.length) % timelineDays.length);
+              };
+              const goNextDay = () => {
+                setDeckIndex((prev) => (prev + 1) % timelineDays.length);
+              };
 
-            {/* The Campaign Timeline — every day is open. The current day is
-                included so the list stays a complete, stable record. */}
-        <div className="flex flex-col gap-3 pb-4 max-w-xl mx-auto w-full px-4 relative z-10">
-          {timelineDays.map((day, index) => {
-            const isCurrent = index === todaysIndex;
-            const isCompleted = mounted && isDayComplete(day, index, displayScope, todayISO());
+              return (
+                <div className="max-w-md mx-auto w-full px-2 pt-3 pb-6 relative z-10 flex flex-col items-center">
+                  {/* Stacked Deck Container */}
+                  <div className="relative w-full mt-4">
+                    {timelineDays.length > 2 && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-6 -top-5 h-16 rounded-[2rem] border border-white/10 bg-[#121218]/90 pointer-events-none"
+                      />
+                    )}
+                    {timelineDays.length > 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-3 -top-2.5 h-16 rounded-[2rem] border border-white/15 bg-[#16161d]/95 pointer-events-none"
+                      />
+                    )}
 
-            return (
-              <motion.div 
-                key={day.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="relative scroll-mt-24"
-              >
-                <div 
-                  onClick={() => openDay(index)}
-                  className={`group relative overflow-hidden rounded-3xl md:rounded-[2rem] border p-5 md:p-6 transition-all duration-300 flex flex-col justify-center cursor-pointer hover:border-neutral-600 hover:bg-neutral-900/60
-                    ${isCurrent ? "border-dashed border-neutral-700 bg-neutral-950/20" : "border-neutral-800 bg-neutral-950/40"}
-                    ${isCurrent ? "opacity-55 hover:opacity-90" : isCompleted ? "opacity-70 hover:opacity-100" : ""}
-                  `}
-                >
-                  <div className="flex items-center justify-between">
-                    {/* Left: Day Number */}
-                    <div className="flex flex-col items-center justify-center min-w-[50px] border-r border-neutral-800/50 pr-4 mr-4">
-                      <span className={`text-[9px] font-bold tracking-widest uppercase mb-1 ${isCompleted ? "text-neutral-600" : "text-neutral-500"}`}>DAY</span>
-                      <span className={`text-xl font-black leading-none ${isCompleted ? "text-neutral-500" : "text-white"}`}>{day.dayNumber}</span>
-                    </div>
-
-                    {/* Middle: Title & Stats */}
-                    <div className="flex-1 flex flex-col justify-center">
-                      {(() => {
-                        const match = day.title.match(/^(.*?)\s*([\(\+].*)$/);
-                        if (match) {
-                          return (
-                            <div className="flex flex-col gap-1">
-                              <h3 className={`text-sm md:text-base font-black uppercase tracking-wider leading-none ${isCompleted ? "text-neutral-500" : "text-white"}`}>
-                                {match[1].trim()}
-                              </h3>
-                              <div className={`text-[9px] md:text-[10px] font-bold tracking-wider uppercase ${isCompleted ? "text-neutral-700" : "text-neutral-500"}`}>
-                                {match[2].trim()}
-                              </div>
-                            </div>
-                          );
+                    {/* Active Swipeable Hero Card */}
+                    <motion.div
+                      key={`deck-${activeDay.id}-${safeIdx}`}
+                      drag={timelineDays.length > 1 ? "x" : false}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.18}
+                      onDragEnd={(_, info) => {
+                        if (info.offset.x < -45 || info.velocity.x < -300) {
+                          goNextDay();
+                        } else if (info.offset.x > 45 || info.velocity.x > 300) {
+                          goPrevDay();
                         }
-                        return (
-                          <h3 className={`text-sm md:text-base font-black uppercase tracking-wider leading-none ${isCompleted ? "text-neutral-500" : "text-white"} mb-1`}>
-                            {day.title}
-                          </h3>
-                        );
-                      })()}
-                      
-                      <div className="mt-2 flex items-center gap-2">
-                        {!day.isRestDay ? (
-                          <div className={`text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 ${isCompleted ? "text-neutral-600" : "text-neutral-400"}`}>
-                            {day.exercises.reduce((sum, ex) => sum + ex.sets, 0)} Working Sets
-                          </div>
+                      }}
+                      initial={{ opacity: 0.85, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.18 }}
+                      className="relative w-full overflow-hidden rounded-[2.2rem] border border-white/20 bg-[#0d0d12] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] select-none cursor-grab active:cursor-grabbing"
+                      style={{
+                        backgroundImage: isUpNext
+                          ? "radial-gradient(ellipse at 50% 108%, rgba(234, 88, 12, 0.28) 0%, rgba(30, 41, 59, 0.18) 45%, transparent 78%)"
+                          : "radial-gradient(ellipse at 50% 108%, rgba(148, 163, 184, 0.20) 0%, rgba(30, 41, 59, 0.14) 45%, transparent 78%)",
+                      }}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/55">
+                            Day {activeDay.dayNumber}
+                          </span>
+                          <span className="text-white/25">·</span>
+                          <span
+                            className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
+                              isDoneToday
+                                ? "text-emerald-400"
+                                : isUpNext
+                                ? "text-amber-300/90"
+                                : "text-white/45"
+                            }`}
+                          >
+                            {isDoneToday ? "Completed" : isUpNext ? "Up Next" : "Split Preview"}
+                          </span>
+                        </div>
+
+                        {isUpNext && timelineDays.length > 1 ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSkipToday();
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                          >
+                            <span>Skip</span>
+                            <SkipForward size={11} />
+                          </button>
                         ) : (
-                          <div className={`text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 ${isCompleted ? "text-neutral-600" : "text-neutral-500"}`}>
-                            <RefreshCw size={12} className={isCompleted ? "text-neutral-600" : "text-neutral-500"} />
-                            CNS Recovery
-                          </div>
+                          timelineDays.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setDeckIndex(todaysIndex >= 0 ? todaysIndex : 0);
+                              }}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/60 hover:text-white transition-colors"
+                            >
+                              Back to Up Next
+                            </button>
+                          )
                         )}
                       </div>
+
+                      <div className="mb-7">
+                        <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight text-white leading-tight mb-2">
+                          {activeDay.title}
+                        </h2>
+                        <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/50">
+                          {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} Working Sets`}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-2.5">
+                        {timelineDays.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={goPrevDay}
+                            aria-label="Previous workout day"
+                            className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                          >
+                            <ChevronLeft size={18} />
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => openDay(safeIdx)}
+                          className="flex-1 py-3.5 px-6 rounded-full bg-white text-black font-bold uppercase tracking-[0.18em] text-xs flex items-center justify-center gap-2 hover:bg-white/90 active:scale-[0.99] transition-all shadow-sm"
+                          suppressHydrationWarning
+                        >
+                          <Play size={14} fill="currentColor" />
+                          <span>
+                            {isDoneToday
+                              ? "Train Again"
+                              : isUpNext
+                              ? "Get Started"
+                              : "Do This Today"}
+                          </span>
+                        </button>
+
+                        {timelineDays.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={goNextDay}
+                            aria-label="Next workout day"
+                            className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                          >
+                            <ChevronRight size={18} />
+                          </button>
+                        )}
+                      </div>
+                    </motion.div>
+                  </div>
+
+                  {/* Pagination Dots below Hero Deck */}
+                  {timelineDays.length > 1 && (
+                    <div className="flex flex-col items-center gap-1.5 mt-4">
+                      <div className="flex items-center justify-center gap-1.5">
+                        {timelineDays.map((d, i) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => setDeckIndex(i)}
+                            aria-label={`View Day ${d.dayNumber}`}
+                            className={`h-1.5 rounded-full transition-all duration-200 ${
+                              i === safeIdx
+                                ? "w-5 bg-white"
+                                : i === todaysIndex
+                                ? "w-2 bg-amber-300/60"
+                                : "w-1.5 bg-white/25 hover:bg-white/45"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/35">
+                        Swipe deck to browse split
+                      </span>
                     </div>
-                    
-                    {/* Right: Status Icons */}
-                    <div className="flex items-center justify-center pl-4 ml-auto">
-                      {isCompleted ? (
-                        <CheckCircle2 className="text-black" fill="white" size={24} strokeWidth={2} />
-                      ) : (
-                        <ChevronRight size={20} className="text-neutral-600 group-hover:text-white transition-colors" />
-                      )}
-                    </div>
+                  )}
+
+                  {/* BOTTOM TWO SQUIRCLE CARDS */}
+                  <div className="grid grid-cols-2 gap-3 w-full mt-5">
+                    {/* Bottom-Left: Swipeable Protocol Mini-Card (Cardio -> Daily -> Flexibility) */}
+                    <motion.div
+                      drag="x"
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.2}
+                      onDragEnd={(_, info) => {
+                        if (info.offset.x < -30 || info.velocity.x < -250) {
+                          setProtocolCardIndex((prev) => (prev + 1) % protocols.length);
+                        } else if (info.offset.x > 30 || info.velocity.x > 250) {
+                          setProtocolCardIndex((prev) => (prev - 1 + protocols.length) % protocols.length);
+                        }
+                      }}
+                      onClick={() => setRoutineMode(activeProto.id)}
+                      className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#0d0d12] p-4 flex flex-col justify-between min-h-[138px] cursor-pointer hover:border-white/30 active:scale-[0.98] transition-all select-none"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(ellipse at 50% 110%, rgba(139, 92, 246, 0.25) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%)",
+                      }}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">
+                          {activeProto.title}
+                        </span>
+                        <ProtoIcon size={15} className="text-white/70" />
+                      </div>
+
+                      <div className="my-2">
+                        <div className="text-sm font-bold uppercase tracking-wide text-white leading-snug">
+                          {activeProto.title} Protocol
+                        </div>
+                        <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/45 mt-0.5">
+                          {activeProto.subtitle}
+                        </div>
+                      </div>
+
+                      <div
+                        className="flex items-center justify-between pt-1"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <div className="flex items-center gap-1">
+                          {protocols.map((p, idx) => (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => setProtocolCardIndex(idx)}
+                              aria-label={`Preview ${p.title} protocol`}
+                              className={`h-1.5 rounded-full transition-all ${
+                                idx === protocolCardIndex ? "w-4 bg-white" : "w-1.5 bg-white/25"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <ChevronRight size={14} className="text-white/40" />
+                      </div>
+                    </motion.div>
+
+                    {/* Bottom-Right: Week Progress / Deploy Next Week */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (allDaysComplete) {
+                          handleResetWeek();
+                        } else if (campaign?.id === "custom-code-split") {
+                          setIsBuilderMode(true);
+                        } else {
+                          router.push("/splits");
+                        }
+                      }}
+                      className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#0d0d12] p-4 flex flex-col justify-between min-h-[138px] text-left cursor-pointer hover:border-white/30 active:scale-[0.98] transition-all"
+                      style={{
+                        backgroundImage: allDaysComplete
+                          ? "radial-gradient(ellipse at 50% 110%, rgba(16, 185, 129, 0.28) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%)"
+                          : "radial-gradient(ellipse at 50% 110%, rgba(234, 88, 12, 0.22) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%)",
+                      }}
+                    >
+                      <div className="flex items-center justify-between w-full">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">
+                          {allDaysComplete ? "Block Done" : "This Week"}
+                        </span>
+                        <Layers size={15} className="text-white/60" />
+                      </div>
+
+                      <div className="my-2">
+                        {allDaysComplete ? (
+                          <>
+                            <div className="text-sm font-bold uppercase tracking-wide text-white leading-snug">
+                              Deploy Next Week
+                            </div>
+                            <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-emerald-300/80 mt-0.5">
+                              Tap to start
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="text-2xl font-bold text-white leading-none" suppressHydrationWarning>
+                              {completedCount}
+                              <span className="text-sm font-medium text-white/40">/{timelineDays.length}</span>
+                            </div>
+                            <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/45 mt-1.5">
+                              {campaign?.id === "custom-code-split" ? "Edit Custom Split" : "Split Library"}
+                            </div>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between w-full pt-1">
+                        <div className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden mr-2">
+                          <div
+                            className="h-full bg-white/80 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${timelineDays.length > 0 ? Math.round((completedCount / timelineDays.length) * 100) : 0}%`,
+                            }}
+                          />
+                        </div>
+                        <ChevronRight size={14} className="text-white/40 shrink-0" />
+                      </div>
+                    </button>
                   </div>
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
+              );
+            })()}
 
-        {timelineDays.length > 0 && allDaysComplete && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-16 relative z-10 mb-10 flex flex-col items-center justify-center p-10 rounded-3xl border border-[#222] bg-gradient-to-b from-[#111] to-[black] shadow-2xl"
-          >
-            <div className="w-12 h-12 rounded-full bg-neutral-900 flex items-center justify-center border border-neutral-700 mb-6">
-              <CheckCircle2 className="text-white" size={24} />
-            </div>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-neutral-400 mb-8 text-center">
-              Training Block Complete
-            </h3>
-            <button 
-              onClick={handleResetWeek}
-              className="group relative px-10 py-4 bg-black text-white font-black uppercase tracking-[0.2em] text-xs rounded-full border border-neutral-800 transition-all duration-300 hover:border-white/50 hover:shadow-md overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-white/10 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
-              <span className="relative z-10">Deploy Next Week</span>
-            </button>
-          </motion.div>
-        )}
           </>
         )}
           </>
