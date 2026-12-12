@@ -10,6 +10,7 @@ import { useOfflineSession } from "../../lib/useOfflineSession";
 import { CAMPAIGN_5_DAY, CAMPAIGN_CUSTOM, WorkoutDay, Campaign } from "../../lib/workout-data";
 import { getLocalCampaign, getLocalFlexibilityCampaign } from "../../lib/get-campaign";
 import { getAuthHeaders } from "../../lib/utils";
+import { useHardwareBack } from "../../lib/useHardwareBack";
 import CustomSplitBuilder from "../../components/CustomSplitBuilder";
 import { ProgressionModal } from "../../components/ProgressionModal";
 import { TrainingGuideModal } from "../../components/TrainingGuideModal";
@@ -87,6 +88,15 @@ export default function CampaignPage() {
   const [deckIndex, setDeckIndex] = useState(0);
   const [protocolCardIndex, setProtocolCardIndex] = useState(0);
   const router = useRouter();
+
+  // Hardware back returns from sub-protocols (Cardio/Daily/Flex) to the main deck.
+  useHardwareBack(() => {
+    if (routineMode !== "resistance") {
+      setRoutineMode("resistance");
+      return true;
+    }
+    return false;
+  });
 
   // Read the cloud-sync warning flag set by the auth flow (save/hydration failure).
   useEffect(() => {
@@ -515,14 +525,14 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <motion.img 
           key={routineMode}
-          initial={{ opacity: 0.45 }}
-          animate={{ opacity: 0.45 }}
+          initial={{ opacity: 0.42 }}
+          animate={{ opacity: 0.42 }}
           transition={{ duration: 0 }}
           src={routineMode === "cardio" ? "/new%20images/cardio2.jpg" : routineMode === "habits" ? "/NEWCOVERS/habits-bg-v2.png" : routineMode === "flexibility" ? "/leopard5343.jpg" : "/new%20images/routinemain.jpg"} 
-          className="w-full h-full object-cover object-[center_65%] grayscale-[55%] blur-[22px] scale-110"
+          className="w-full h-full object-cover object-[center_65%] grayscale-[50%] blur-[1.5px] scale-[1.03]"
           style={{ transform: "translateZ(0)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/95"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/90"></div>
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col relative z-10">
@@ -554,8 +564,18 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
         )}
 
         {/* Top Navigation / Action Bar — the builder has its own header. */}
-        <div className={`w-full justify-between items-center gap-4 mb-6 relative ${isBuilderMode ? "hidden" : "flex"}`}>
-          <div className="flex-1"></div>
+        <div className={`w-full justify-between items-center gap-4 mb-4 relative ${isBuilderMode ? "hidden" : "flex"}`}>
+          <div className="flex-1 flex items-center">
+            {routineMode !== "resistance" && (
+              <button
+                onClick={() => setRoutineMode("resistance")}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-medium tracking-wide text-white/85 hover:bg-white/15 hover:text-white transition-colors"
+              >
+                <ChevronLeft size={15} />
+                <span>Back</span>
+              </button>
+            )}
+          </div>
           
           <div className="relative">
             {!isBuilderMode && (
@@ -626,16 +646,6 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                   displayCampaign.title.match(/\(([^)]+)\)/) ? displayCampaign.title.match(/\(([^)]+)\)/)?.[1] : (displayCampaign.title.includes(':') ? displayCampaign.title.split(':')[1].trim() : displayCampaign.title)
                 ) : routineMode === "cardio" ? "Cardio Protocol" : routineMode === "flexibility" ? "Flexibility Protocol" : "Daily Protocol"}
               </h1>
-
-              {routineMode !== "resistance" && (
-                <button
-                  onClick={() => setRoutineMode("resistance")}
-                  className="mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75 hover:bg-white/10 hover:text-white transition-colors"
-                >
-                  <ChevronLeft size={13} />
-                  Back to Routine
-                </button>
-              )}
             </div>
 
         {/* Content based on Mode */}
@@ -710,19 +720,19 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
               };
 
               return (
-                <div className="max-w-md mx-auto w-full px-2 pt-3 pb-6 relative z-10 flex flex-col items-center">
+                <div className="max-w-[350px] mx-auto w-full px-1 pt-1 pb-6 relative z-10 flex flex-col items-center">
                   {/* Stacked Deck Container */}
-                  <div className="relative w-full mt-4">
+                  <div className="relative w-full mt-5">
                     {timelineDays.length > 2 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-6 -top-5 h-16 rounded-[2rem] border border-white/10 bg-[#121218]/90 pointer-events-none"
+                        className="absolute inset-x-7 -top-5 h-16 rounded-[2.4rem] border border-white/15 bg-[#2a3140]/70 pointer-events-none"
                       />
                     )}
                     {timelineDays.length > 1 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-3 -top-2.5 h-16 rounded-[2rem] border border-white/15 bg-[#16161d]/95 pointer-events-none"
+                        className="absolute inset-x-3.5 -top-2.5 h-16 rounded-[2.4rem] border border-white/20 bg-[#323a4c]/80 pointer-events-none"
                       />
                     )}
 
@@ -739,34 +749,21 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                           goPrevDay();
                         }
                       }}
-                      initial={{ opacity: 0.85, scale: 0.98 }}
+                      initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full overflow-hidden rounded-[2.2rem] border border-white/20 bg-[#0d0d12] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[285px] flex flex-col justify-between overflow-hidden rounded-[2.4rem] border border-white/25 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        backgroundImage: isUpNext
-                          ? "radial-gradient(ellipse at 50% 108%, rgba(234, 88, 12, 0.28) 0%, rgba(30, 41, 59, 0.18) 45%, transparent 78%)"
-                          : "radial-gradient(ellipse at 50% 108%, rgba(148, 163, 184, 0.20) 0%, rgba(30, 41, 59, 0.14) 45%, transparent 78%)",
+                        background: isUpNext
+                          ? "linear-gradient(180deg, rgba(56, 68, 92, 0.78) 0%, rgba(102, 98, 118, 0.62) 52%, rgba(210, 128, 88, 0.80) 86%, rgba(225, 108, 48, 0.92) 100%)"
+                          : "linear-gradient(180deg, rgba(52, 58, 74, 0.78) 0%, rgba(86, 88, 104, 0.62) 56%, rgba(140, 130, 135, 0.72) 100%)",
                       }}
                     >
-                      <div className="flex items-center justify-between gap-2 mb-5">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/55">
-                            Day {activeDay.dayNumber}
-                          </span>
-                          <span className="text-white/25">·</span>
-                          <span
-                            className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                              isDoneToday
-                                ? "text-emerald-400"
-                                : isUpNext
-                                ? "text-amber-300/90"
-                                : "text-white/45"
-                            }`}
-                          >
-                            {isDoneToday ? "Completed" : isUpNext ? "Up Next" : "Split Preview"}
-                          </span>
-                        </div>
+                      {/* Top Row */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-white/75">
+                          Day {activeDay.dayNumber} · {isDoneToday ? "Completed" : isUpNext ? "Up Next" : "Split Preview"}
+                        </span>
 
                         {isUpNext && timelineDays.length > 1 ? (
                           <button
@@ -775,7 +772,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                               e.stopPropagation();
                               handleSkipToday();
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/75 hover:text-white hover:bg-white/20 transition-colors"
                           >
                             <span>Skip</span>
                             <SkipForward size={11} />
@@ -788,39 +785,30 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                                 e.stopPropagation();
                                 setDeckIndex(todaysIndex >= 0 ? todaysIndex : 0);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/60 hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/75 hover:text-white transition-colors"
                             >
-                              Back to Up Next
+                              Up Next
                             </button>
                           )
                         )}
                       </div>
 
-                      <div className="mb-7">
-                        <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight text-white leading-tight mb-2">
+                      {/* Center Title */}
+                      <div className="my-auto py-4">
+                        <h2 className="text-[28px] leading-[1.15] font-medium tracking-tight text-white">
                           {activeDay.title}
                         </h2>
-                        <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/50">
-                          {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} Working Sets`}
+                        <p className="text-xs font-normal text-white/70 mt-2">
+                          {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} working sets`}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
-                        {timelineDays.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={goPrevDay}
-                            aria-label="Previous workout day"
-                            className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0"
-                          >
-                            <ChevronLeft size={18} />
-                          </button>
-                        )}
-
+                      {/* Centered Glass Pill CTA */}
+                      <div className="flex justify-center pt-2">
                         <button
                           type="button"
                           onClick={() => openDay(safeIdx)}
-                          className="flex-1 py-3.5 px-6 rounded-full bg-white text-black font-bold uppercase tracking-[0.18em] text-xs flex items-center justify-center gap-2 hover:bg-white/90 active:scale-[0.99] transition-all shadow-sm"
+                          className="px-7 py-3 rounded-full bg-white/15 border border-white/35 text-white text-sm font-medium flex items-center justify-center gap-2 shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-white/25 active:scale-[0.98] transition-all"
                           suppressHydrationWarning
                         >
                           <Play size={14} fill="currentColor" />
@@ -832,50 +820,34 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                               : "Do This Today"}
                           </span>
                         </button>
-
-                        {timelineDays.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={goNextDay}
-                            aria-label="Next workout day"
-                            className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors shrink-0"
-                          >
-                            <ChevronRight size={18} />
-                          </button>
-                        )}
                       </div>
                     </motion.div>
                   </div>
 
                   {/* Pagination Dots below Hero Deck */}
                   {timelineDays.length > 1 && (
-                    <div className="flex flex-col items-center gap-1.5 mt-4">
-                      <div className="flex items-center justify-center gap-1.5">
-                        {timelineDays.map((d, i) => (
-                          <button
-                            key={d.id}
-                            type="button"
-                            onClick={() => setDeckIndex(i)}
-                            aria-label={`View Day ${d.dayNumber}`}
-                            className={`h-1.5 rounded-full transition-all duration-200 ${
-                              i === safeIdx
-                                ? "w-5 bg-white"
-                                : i === todaysIndex
-                                ? "w-2 bg-amber-300/60"
-                                : "w-1.5 bg-white/25 hover:bg-white/45"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/35">
-                        Swipe deck to browse split
-                      </span>
+                    <div className="flex items-center justify-center gap-1.5 mt-4">
+                      {timelineDays.map((d, i) => (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => setDeckIndex(i)}
+                          aria-label={`View Day ${d.dayNumber}`}
+                          className={`h-1.5 rounded-full transition-all duration-200 ${
+                            i === safeIdx
+                              ? "w-5 bg-white"
+                              : i === todaysIndex
+                              ? "w-1.5 bg-amber-300/75"
+                              : "w-1.5 bg-white/30 hover:bg-white/50"
+                          }`}
+                        />
+                      ))}
                     </div>
                   )}
 
                   {/* BOTTOM TWO SQUIRCLE CARDS */}
-                  <div className="grid grid-cols-2 gap-3 w-full mt-5">
-                    {/* Bottom-Left: Swipeable Protocol Mini-Card (Cardio -> Daily -> Flexibility) */}
+                  <div className="grid grid-cols-2 gap-3.5 w-full mt-4">
+                    {/* Bottom-Left: Swipeable Protocol Squircle (Cardio -> Daily -> Flexibility) */}
                     <motion.div
                       drag="x"
                       dragConstraints={{ left: 0, right: 0 }}
@@ -888,50 +860,42 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         }
                       }}
                       onClick={() => setRoutineMode(activeProto.id)}
-                      className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#0d0d12] p-4 flex flex-col justify-between min-h-[138px] cursor-pointer hover:border-white/30 active:scale-[0.98] transition-all select-none"
+                      className="relative overflow-hidden rounded-[2.4rem] border border-white/20 p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all select-none shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
                       style={{
-                        backgroundImage:
-                          "radial-gradient(ellipse at 50% 110%, rgba(139, 92, 246, 0.25) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%)",
+                        background:
+                          "linear-gradient(180deg, rgba(42, 34, 48, 0.78) 0%, rgba(145, 72, 126, 0.68) 62%, rgba(120, 52, 104, 0.85) 100%)",
                       }}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                          {activeProto.title}
-                        </span>
-                        <ProtoIcon size={15} className="text-white/70" />
-                      </div>
+                      <span className="text-xs font-medium text-white/80">
+                        {activeProto.title}
+                      </span>
 
-                      <div className="my-2">
-                        <div className="text-sm font-bold uppercase tracking-wide text-white leading-snug">
-                          {activeProto.title} Protocol
-                        </div>
-                        <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/45 mt-0.5">
+                      <div className="my-auto flex flex-col items-center gap-1">
+                        <ProtoIcon size={22} className="text-white/90 mb-0.5" />
+                        <div className="text-xs font-medium text-white/80">
                           {activeProto.subtitle}
                         </div>
                       </div>
 
                       <div
-                        className="flex items-center justify-between pt-1"
+                        className="flex items-center justify-center gap-1.5 pt-1"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <div className="flex items-center gap-1">
-                          {protocols.map((p, idx) => (
-                            <button
-                              key={p.id}
-                              type="button"
-                              onClick={() => setProtocolCardIndex(idx)}
-                              aria-label={`Preview ${p.title} protocol`}
-                              className={`h-1.5 rounded-full transition-all ${
-                                idx === protocolCardIndex ? "w-4 bg-white" : "w-1.5 bg-white/25"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <ChevronRight size={14} className="text-white/40" />
+                        {protocols.map((p, idx) => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => setProtocolCardIndex(idx)}
+                            aria-label={`Preview ${p.title} protocol`}
+                            className={`h-1.5 rounded-full transition-all ${
+                              idx === protocolCardIndex ? "w-4 bg-white" : "w-1.5 bg-white/35"
+                            }`}
+                          />
+                        ))}
                       </div>
                     </motion.div>
 
-                    {/* Bottom-Right: Week Progress / Deploy Next Week */}
+                    {/* Bottom-Right: Week Progress / Deploy Next Week Squircle */}
                     <button
                       type="button"
                       onClick={() => {
@@ -943,54 +907,35 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                           router.push("/splits");
                         }
                       }}
-                      className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#0d0d12] p-4 flex flex-col justify-between min-h-[138px] text-left cursor-pointer hover:border-white/30 active:scale-[0.98] transition-all"
+                      className="relative overflow-hidden rounded-[2.4rem] border border-white/20 p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
                       style={{
-                        backgroundImage: allDaysComplete
-                          ? "radial-gradient(ellipse at 50% 110%, rgba(16, 185, 129, 0.28) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%)"
-                          : "radial-gradient(ellipse at 50% 110%, rgba(234, 88, 12, 0.22) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%)",
+                        background: allDaysComplete
+                          ? "linear-gradient(180deg, rgba(34, 52, 46, 0.78) 0%, rgba(45, 130, 98, 0.68) 65%, rgba(28, 105, 76, 0.85) 100%)"
+                          : "linear-gradient(180deg, rgba(46, 40, 42, 0.78) 0%, rgba(138, 106, 98, 0.64) 65%, rgba(175, 108, 82, 0.82) 100%)",
                       }}
                     >
-                      <div className="flex items-center justify-between w-full">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                          {allDaysComplete ? "Block Done" : "This Week"}
-                        </span>
-                        <Layers size={15} className="text-white/60" />
-                      </div>
+                      <span className="text-xs font-medium text-white/80">
+                        {allDaysComplete ? "Block Done" : "This Week"}
+                      </span>
 
-                      <div className="my-2">
-                        {allDaysComplete ? (
-                          <>
-                            <div className="text-sm font-bold uppercase tracking-wide text-white leading-snug">
-                              Deploy Next Week
-                            </div>
-                            <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-emerald-300/80 mt-0.5">
-                              Tap to start
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <div className="text-2xl font-bold text-white leading-none" suppressHydrationWarning>
-                              {completedCount}
-                              <span className="text-sm font-medium text-white/40">/{timelineDays.length}</span>
-                            </div>
-                            <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/45 mt-1.5" suppressHydrationWarning>
-                              {mounted && campaign?.id === "custom-code-split" ? "Edit Custom Split" : "Split Library"}
-                            </div>
-                          </>
-                        )}
-                      </div>
-
-                      <div className="flex items-center justify-between w-full pt-1">
-                        <div className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden mr-2">
-                          <div
-                            className="h-full bg-white/80 rounded-full transition-all duration-300"
-                            style={{
-                              width: `${timelineDays.length > 0 ? Math.round((completedCount / timelineDays.length) * 100) : 0}%`,
-                            }}
-                          />
+                      {allDaysComplete ? (
+                        <div className="my-auto text-sm font-medium text-white leading-snug">
+                          Deploy Next Week
                         </div>
-                        <ChevronRight size={14} className="text-white/40 shrink-0" />
-                      </div>
+                      ) : (
+                        <div className="my-auto text-4xl font-normal text-white leading-none" suppressHydrationWarning>
+                          {completedCount}
+                          <span className="text-lg text-white/50">/{timelineDays.length}</span>
+                        </div>
+                      )}
+
+                      <span className="text-[11px] font-medium text-white/70" suppressHydrationWarning>
+                        {allDaysComplete
+                          ? "Tap to reset"
+                          : mounted && campaign?.id === "custom-code-split"
+                          ? "Edit Split"
+                          : "Split Library"}
+                      </span>
                     </button>
                   </div>
                 </div>
