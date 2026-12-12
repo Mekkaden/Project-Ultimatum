@@ -632,55 +632,55 @@ export default function WorkoutTracker({ exercise, onClose, campaignId }: Workou
           )}
         </AnimatePresence>
 
-        <div className="mt-3 flex items-center justify-center gap-2 w-full">
-          {exerciseId && !isCalisthenics && (
-            <button
-              onClick={() => setShowGif(!showGif)}
-              className={`flex-[1] flex items-center justify-center gap-1.5 py-2.5 rounded-xl border text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] font-black transition-all duration-200 ${
-                showGif 
-                  ? 'border-tracker-accent bg-tracker-accent text-tracker-text-bold' 
-                  : 'border-tracker-accent/30 bg-tracker-accent/10 text-tracker-accent hover:bg-tracker-accent hover:text-tracker-text-bold hover:border-tracker-accent'
-              }`}
-            >
-              <PlayCircle size={14} />
-              {showGif ? 'Hide' : 'Form'}
-            </button>
-          )}
-          
-          {(exercise?.videoUrl || videoHref) && (
-            <a
-              href={exercise?.videoUrl || videoHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-[2] flex items-center justify-center gap-2 py-2.5 rounded-xl border border-tracker-accent/30 bg-tracker-accent/10 text-tracker-accent hover:bg-tracker-accent hover:text-tracker-text-bold hover:border-tracker-accent transition-all duration-200 font-black text-xs uppercase tracking-[0.2em]"
-            >
-              <PlayCircle size={14} />
-              Watch Video
-            </a>
-          )}
-        </div>
+        {((exerciseId && !isCalisthenics) || exercise?.videoUrl || videoHref || progData) && (
+          <div className="mt-2.5 flex items-center justify-between gap-2 w-full">
+            <div className="flex items-center gap-1.5 min-w-0">
+              {exerciseId && !isCalisthenics && (
+                <button
+                  onClick={() => setShowGif(!showGif)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[10px] uppercase tracking-[0.15em] font-semibold transition-colors ${
+                    showGif
+                      ? "border-white/40 bg-white text-black"
+                      : "border-white/10 bg-white/[0.04] text-neutral-300 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  <PlayCircle size={12} />
+                  {showGif ? "Hide Form" : "Form"}
+                </button>
+              )}
 
-        {progData && (
-          <div className="mt-3 flex items-center justify-between w-full gap-2">
-            <div className="text-[10px] font-bold tracking-widest text-tracker-text-soft uppercase truncate flex-1">
-              {canonicalMovement}
+              {(exercise?.videoUrl || videoHref) && (
+                <a
+                  href={exercise?.videoUrl || videoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] text-neutral-300 hover:bg-white/10 hover:text-white transition-colors font-semibold text-[10px] uppercase tracking-[0.15em]"
+                >
+                  <PlayCircle size={12} />
+                  Video
+                </a>
+              )}
             </div>
-            <div className="relative shrink-0 w-[160px]">
-              <select
-                value={selectedTierIndex}
-                onChange={handleTierChange}
-                className="w-full appearance-none bg-tracker-card border border-tracker-border text-tracker-text-bold font-black text-xs p-1.5 pl-3 pr-7 truncate rounded-lg outline-none focus:border-tracker-accent transition-colors uppercase tracking-wider"
-              >
-                {progData.tiers.map((tier, idx) => (
-                  <option key={idx} value={idx}>
-                    T{idx + 1}: {tier}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute inset-y-0 right-2 flex items-center pointer-events-none text-tracker-text-soft">
-                <ChevronDown size={14} />
+
+            {progData && (
+              <div className="relative shrink-0 max-w-[155px]">
+                <select
+                  value={selectedTierIndex}
+                  onChange={handleTierChange}
+                  aria-label={canonicalMovement || "Exercise tier"}
+                  className="w-full appearance-none bg-white/[0.04] border border-white/10 text-neutral-200 font-semibold text-[10px] py-1.5 pl-2.5 pr-6 truncate rounded-lg outline-none focus:border-white/30 transition-colors uppercase tracking-wider"
+                >
+                  {progData.tiers.map((tier, idx) => (
+                    <option key={idx} value={idx}>
+                      T{idx + 1}: {tier}
+                    </option>
+                  ))}
+                </select>
+                <div className="absolute inset-y-0 right-1.5 flex items-center pointer-events-none text-neutral-400">
+                  <ChevronDown size={12} />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
       </div>

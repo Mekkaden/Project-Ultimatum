@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Trash2, Save, AlertTriangle, ChevronRight, ChevronLeft, X, PlayCircle, Bot, Loader2, BedDouble, Dumbbell } from "lucide-react";
+import { Plus, Trash2, Save, ChevronRight, ChevronLeft, X, PlayCircle, Bot, Loader2, BedDouble, Dumbbell } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getAuthHeaders } from "@/lib/utils";
 import { useOfflineSession } from "@/lib/useOfflineSession";
@@ -496,44 +496,44 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
             phone's Back button, which fell through to exiting the whole app. */}
         <button
           onClick={handleBack}
-          className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors"
+          className="mb-5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50 hover:text-white transition-colors"
         >
-          <ChevronLeft size={16} />
+          <ChevronLeft size={15} />
           {backLabel}
         </button>
 
-        {/* Builder Mode Banner */}
-        <div className="mb-6 border border-blue-900/40 bg-blue-950/40 p-4 rounded-2xl flex items-start gap-3">
-          <AlertTriangle className="text-blue-500 mt-0.5 shrink-0" size={18} />
-          <div>
-            <h2 className="text-blue-500 font-black uppercase tracking-widest text-xs mb-1">Builder Mode Active</h2>
-            <p className="text-neutral-400 text-xs leading-relaxed">
-              Construct your off-grid protocol. Add training days and rest days, pick exercises from our library or enter custom ones, then deploy.
-            </p>
+        {/* Protocol Builder Header */}
+        <div className="mb-6 border border-white/10 bg-white/[0.03] px-5 py-4 rounded-2xl">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <h2 className="text-white font-semibold uppercase tracking-[0.25em] text-[11px]">Custom Protocol</h2>
           </div>
+          <p className="text-white/50 text-xs leading-relaxed font-light">
+            Construct your off-grid split. Add training or rest days, assign exercises, and deploy.
+          </p>
         </div>
 
-        {/* Premium Tab Switcher */}
-        <div className="flex relative mb-8 bg-black border border-neutral-800 p-1.5 rounded-full shadow-inner">
+        {/* Tab Switcher */}
+        <div className="flex relative mb-7 bg-white/[0.04] border border-white/10 p-1 rounded-full">
           <button
             onClick={() => setActiveTab("manual")}
-            className={`relative flex-1 py-3 text-[11px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-300 z-10 ${
+            className={`relative flex-1 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] rounded-full transition-all duration-200 z-10 ${
               activeTab === "manual"
-                ? "text-white bg-neutral-800 shadow-md"
-                : "text-neutral-500 hover:text-neutral-300"
+                ? "bg-white text-black shadow-sm"
+                : "text-white/50 hover:text-white"
             }`}
           >
             Manual Builder
           </button>
           <button
             onClick={() => setActiveTab("ai")}
-            className={`relative flex-1 flex items-center justify-center gap-2 py-3 text-[11px] font-black uppercase tracking-[0.2em] rounded-full transition-all duration-300 z-10 ${
+            className={`relative flex-1 flex items-center justify-center gap-2 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] rounded-full transition-all duration-200 z-10 ${
               activeTab === "ai"
-                ? "bg-blue-600 text-white shadow-sm border border-blue-700"
-                : "text-neutral-500 hover:text-neutral-300"
+                ? "bg-white text-black shadow-sm"
+                : "text-white/50 hover:text-white"
             }`}
           >
-            <Bot size={14} />
+            <Bot size={13} />
             AI Import
           </button>
         </div>
@@ -556,15 +556,15 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                   transition={{ duration: 0.18 }}
                   className={`rounded-2xl border overflow-hidden ${
                     day.isRestDay
-                      ? "bg-neutral-950/60 border-neutral-800/50"
-                      : "bg-neutral-900/40 border-neutral-800"
+                      ? "bg-white/[0.02] border-white/10"
+                      : "bg-white/[0.04] border-white/15"
                   }`}
                 >
                   {/* Day Header */}
                   <div className="p-4 flex items-center gap-3">
                     {/* Day number badge */}
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-black ${
-                      day.isRestDay ? "bg-neutral-800 text-neutral-500" : "bg-blue-900/20 text-blue-500 border border-blue-800/50"
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-semibold ${
+                      day.isRestDay ? "bg-white/[0.04] text-white/30 border border-white/5" : "bg-white/10 text-white border border-white/15"
                     }`}>
                       {dIdx + 1}
                     </div>
@@ -589,11 +589,7 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                       <button
                         onClick={() => toggleRestDay(dIdx)}
                         title={day.isRestDay ? "Make training day" : "Make rest day"}
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors border text-[10px] font-black ${
-                          day.isRestDay
-                            ? "border-neutral-700 text-neutral-500 hover:border-blue-600 hover:text-blue-500"
-                            : "border-neutral-700 text-neutral-500 hover:border-blue-500 hover:text-blue-400"
-                        }`}
+                        className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors border border-white/15 text-white/50 hover:border-white/40 hover:text-white text-[10px]"
                       >
                         {day.isRestDay ? <Dumbbell size={12} /> : <BedDouble size={12} />}
                       </button>
@@ -620,8 +616,8 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                               onClick={() => openPicker(dIdx, eIdx)}
                               className={`flex-1 text-left px-3 py-2.5 rounded-lg border text-sm transition-all ${
                                 ex.slotName
-                                  ? "bg-neutral-900 border-neutral-700 text-white"
-                                  : "bg-neutral-900/60 border-dashed border-neutral-700 text-neutral-500 hover:border-blue-600/50"
+                                  ? "bg-white/[0.06] border-white/15 text-white"
+                                  : "bg-white/[0.02] border-dashed border-white/15 text-white/40 hover:border-white/40 hover:text-white/70"
                               }`}
                             >
                               {ex.slotName || "Tap to pick exercise..."}
@@ -636,8 +632,8 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
 
                           {/* Equipment / progression label */}
                           {ex.prescribedEquipment && !ex.isCustom && ex.prescribedEquipment !== ex.slotName && (
-                            <p className="flex items-center gap-1.5 text-[10px] text-neutral-500 uppercase tracking-widest mb-2 px-1">
-                              <Dumbbell size={10} className="text-blue-500" /> {ex.prescribedEquipment}
+                            <p className="flex items-center gap-1.5 text-[10px] text-white/40 uppercase tracking-widest mb-2 px-1">
+                              <Dumbbell size={10} className="text-white/60" /> {ex.prescribedEquipment}
                             </p>
                           )}
 
@@ -672,7 +668,7 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                               href={ex.videoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-1 mt-2 text-[10px] text-blue-500/70 hover:text-blue-400 transition-colors"
+                              className="flex items-center gap-1 mt-2 text-[10px] text-white/50 hover:text-white transition-colors"
                             >
                               <PlayCircle size={10} />
                               Form Guide
@@ -697,14 +693,14 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
               <div className="flex gap-3">
                 <button
                   onClick={() => addDay(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-neutral-900 border border-neutral-700 rounded-xl text-sm font-bold uppercase tracking-widest text-white hover:bg-neutral-800 transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-white/[0.04] border border-white/15 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-white/10 transition-colors"
                 >
                   <Plus size={14} />
                   Training Day
                 </button>
                 <button
                   onClick={() => addDay(true)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-neutral-900 border border-neutral-700 rounded-xl text-sm font-bold uppercase tracking-widest text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-white/[0.02] border border-white/10 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50 hover:bg-white/[0.06] hover:text-white transition-colors"
                 >
                   <BedDouble size={14} />
                   Rest Day
@@ -716,7 +712,7 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                 {onCancel && (
                   <button
                     onClick={onCancel}
-                    className="px-6 py-3.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 rounded-xl text-xs font-black uppercase tracking-wider transition-colors"
+                    className="px-6 py-4 bg-white/[0.05] hover:bg-white/10 border border-white/10 text-white/70 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
                   >
                     Cancel
                   </button>
@@ -724,12 +720,12 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                 <button
                   onClick={handleDeploy}
                   disabled={isDeploying}
-                  className="flex-1 flex items-center justify-center gap-3 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black uppercase tracking-[0.2em] transition-all shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 flex items-center justify-center gap-2.5 py-4 bg-white hover:bg-white/90 text-black rounded-full text-xs font-semibold uppercase tracking-[0.2em] transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isDeploying ? (
                     <><Loader2 size={14} className="animate-spin" /> Deploying...</>
                   ) : (
-                    <>Deploy Protocol <ChevronRight size={16} /></>
+                    <>Deploy Protocol <ChevronRight size={15} /></>
                   )}
                 </button>
               </div>
@@ -745,24 +741,24 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
               className="space-y-5"
             >
               {/* AI explainer */}
-              <div className="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-5">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-900/30 border border-blue-800/50 flex items-center justify-center">
-                    <Bot size={20} className="text-blue-500" />
+              <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-5">
+                <div className="flex items-center gap-3 mb-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                    <Bot size={18} className="text-white" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black uppercase tracking-widest text-white">AI Split Importer</h3>
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">AI Split Importer</h3>
                   </div>
                 </div>
-                <p className="text-neutral-400 text-xs leading-relaxed">
-                  Paste your workout split in <strong className="text-white">any format</strong> — FitNotes export, a coach&apos;s plan, a Reddit post, a spreadsheet, anything.
+                <p className="text-white/50 text-xs leading-relaxed font-light">
+                  Paste your workout split in <strong className="text-white font-medium">any format</strong> — FitNotes export, a coach&apos;s plan, a Reddit post, a spreadsheet, anything.
                   We&apos;ll match every exercise to the library and flag anything new as a custom exercise.
                 </p>
               </div>
 
               {/* Text area */}
               <div>
-                <label className="block text-[10px] font-black text-neutral-500 uppercase tracking-widest mb-2">
+                <label className="block text-[10px] font-semibold text-white/50 uppercase tracking-[0.2em] mb-2">
                   Paste Your Split Here
                 </label>
                 <textarea
@@ -770,7 +766,7 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                   onChange={(e) => setSplitText(e.target.value)}
                   placeholder={`Example:\nPPL Split — 6 Days\n\nDay 1 – Push:\nBench Press 4x8\nIncline DB Press 3x10\nLateral Raises 4x15\n\nDay 2 – Pull:\nBarbell Row 4x8\nPullups 3x8\n\nDay 3 – Legs:\nSquat 4x6\nRDL 3x10\nLeg Curl 3x12\n\nDay 4 – REST\n...`}
                   rows={14}
-                  className="w-full bg-neutral-900/80 border border-neutral-800 rounded-2xl px-4 py-4 text-sm text-white outline-none focus:border-blue-600/50 transition-colors resize-none placeholder-neutral-700 leading-relaxed"
+                  className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-4 py-4 text-sm text-white outline-none focus:border-white/30 transition-colors resize-none placeholder-white/20 leading-relaxed"
                 />
               </div>
 
@@ -863,12 +859,12 @@ Return ONLY this exact JSON structure, nothing else, no markdown, no explanation
                 <button
                   onClick={handleParseSplit}
                   disabled={isParsing || !splitText.trim()}
-                  className="w-full flex items-center justify-center gap-3 py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-neutral-800 disabled:text-neutral-600 text-white font-black uppercase tracking-[0.15em] rounded-xl transition-all shadow-sm hover:shadow-md disabled:shadow-none"
+                  className="w-full flex items-center justify-center gap-2.5 py-4 bg-white hover:bg-white/90 disabled:bg-white/10 disabled:text-white/30 text-black font-semibold text-xs uppercase tracking-[0.2em] rounded-full transition-all shadow-sm disabled:shadow-none"
                 >
                   {isParsing ? (
-                    <><Loader2 size={16} className="animate-spin" /> Parsing Split...</>
+                    <><Loader2 size={15} className="animate-spin" /> Parsing Split...</>
                   ) : (
-                    <><Bot size={16} /> Parse My Split</>
+                    <><Bot size={15} /> Parse My Split</>
                   )}
                 </button>
               )}

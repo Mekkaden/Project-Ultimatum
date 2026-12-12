@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { AlertTriangle, Mail } from "lucide-react";
+import { AlertTriangle, Mail, Eye, EyeOff } from "lucide-react";
 import DecryptedText from "@/components/DecryptedText";
 import {
   createUserWithEmailAndPassword,
@@ -31,6 +31,8 @@ function AuthContent() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [otpCode, setOtpCode] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -713,13 +715,23 @@ function AuthContent() {
                 <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em] ml-2">
                   {mode === "reset_password" ? "New Password" : "Password"}
                 </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-white/40 focus:bg-white/10 transition-all text-white placeholder-white/20 shadow-inner"
-                  required
-                />
+                <div className="relative flex items-center">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 p-4 pr-12 rounded-xl focus:outline-none focus:border-white/40 focus:bg-white/10 transition-all text-white placeholder-white/20 shadow-inner"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-4 text-white/40 hover:text-white/80 transition-colors p-1"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
             )}
 
@@ -728,13 +740,23 @@ function AuthContent() {
                 <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em] ml-2">
                   Confirm Password
                 </label>
-                <input
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-white/40 focus:bg-white/10 transition-all text-white placeholder-white/20 shadow-inner"
-                  required
-                />
+                <div className="relative flex items-center">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 p-4 pr-12 rounded-xl focus:outline-none focus:border-white/40 focus:bg-white/10 transition-all text-white placeholder-white/20 shadow-inner"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                    className="absolute right-4 text-white/40 hover:text-white/80 transition-colors p-1"
+                  >
+                    {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
             )}
 

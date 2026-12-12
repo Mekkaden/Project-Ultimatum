@@ -664,14 +664,24 @@ export default function Home() {
                   </p>
                 </div>
                 
-                <motion.button
-                  onClick={() => setPhilosophyStep(2)}
-                  whileHover={{ scale: 1.05, backgroundColor: "#ffffff", color: "#000000" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-full md:w-auto font-semibold tracking-[0.2em] uppercase py-4 px-10 text-xs md:text-sm rounded-full bg-white/20 text-white shadow-sm hover:shadow-md transition-all border border-white/30 mt-auto"
-                >
-                  Next
-                </motion.button>
+                <div className="flex w-full gap-4 justify-center mt-auto">
+                  <motion.button
+                    onClick={() => setState("gatekeeper")}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-1/3 md:w-auto font-semibold tracking-[0.2em] uppercase py-4 px-6 text-xs md:text-sm rounded-full bg-white/5 text-white/50 border border-white/10 hover:bg-white/10 hover:text-white transition-all"
+                  >
+                    Back
+                  </motion.button>
+                  <motion.button
+                    onClick={() => setPhilosophyStep(2)}
+                    whileHover={{ scale: 1.05, backgroundColor: "#ffffff", color: "#000000" }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-2/3 md:w-auto font-semibold tracking-[0.2em] uppercase py-4 px-10 text-xs md:text-sm rounded-full bg-white/20 text-white shadow-sm hover:shadow-md transition-all border border-white/30"
+                  >
+                    Next
+                  </motion.button>
+                </div>
               </div>
 
               {/* STEP 2 */}
