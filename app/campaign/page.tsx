@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { montserrat } from "@/app/fonts";
+import { inter } from "@/app/fonts";
 import { useRouter } from "next/navigation";
 import { Lock, CheckCircle2, Play, ChevronRight, ChevronLeft, X, AlertTriangle, Dumbbell, Heart, LogOut, Loader2, Info, BookOpen, PlayCircle, Settings, CheckSquare, Accessibility, Activity, RefreshCw, Layers, CalendarRange, Calendar, SkipForward } from "lucide-react";
 import { useOfflineSession } from "../../lib/useOfflineSession";
@@ -525,7 +525,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
   }
 
   return (
-    <main className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${montserrat.className}`}>
+    <main className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${inter.className}`}>
       
       {/* Cinematic Background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -821,10 +821,10 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
 
                       {/* Center Title */}
                       <div className="my-auto py-4">
-                        <h2 className="text-[28px] leading-[1.15] font-medium tracking-tight text-white">
+                        <h2 className="text-[30px] leading-[1.12] font-normal tracking-[-0.03em] text-white">
                           {activeDay.title}
                         </h2>
-                        <p className="text-xs font-normal text-white/70 mt-2">
+                        <p className="text-xs font-normal tracking-[-0.01em] text-white/65 mt-2">
                           {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} working sets`}
                         </p>
                       </div>
