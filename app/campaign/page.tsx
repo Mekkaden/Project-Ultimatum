@@ -744,19 +744,19 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
               };
 
               return (
-                <div className="max-w-[350px] mx-auto w-full px-1 pt-1 pb-6 relative z-10 flex flex-col items-center">
+                <div className="max-w-[316px] mx-auto w-full px-1 pt-1 pb-6 relative z-10 flex flex-col items-center">
                   {/* Stacked Deck Container */}
                   <div className="relative w-full mt-5">
                     {timelineDays.length > 2 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-7 -top-5 h-16 rounded-[2.4rem] border border-white/10 bg-[#121317]/95 pointer-events-none"
+                        className="absolute inset-x-8 -top-5 h-20 rounded-[3rem] border border-white/10 bg-[#121317]/95 pointer-events-none"
                       />
                     )}
                     {timelineDays.length > 1 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-3.5 -top-2.5 h-16 rounded-[2.4rem] border border-white/15 bg-[#191b20]/95 pointer-events-none"
+                        className="absolute inset-x-4 -top-2.5 h-20 rounded-[3rem] border border-white/15 bg-[#191b20]/95 pointer-events-none"
                       />
                     )}
 
@@ -776,7 +776,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[285px] flex flex-col justify-between overflow-hidden rounded-[2.4rem] border border-white/20 backdrop-blur-md p-7 shadow-[0_24px_60px_rgba(0,0,0,0.72)] select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/20 backdrop-blur-md p-7 shadow-[0_24px_60px_rgba(0,0,0,0.72)] select-none cursor-grab active:cursor-grabbing"
                       style={{
                         background:
                           "linear-gradient(180deg, rgba(24, 26, 31, 0.88) 0%, rgba(16, 18, 22, 0.78) 54%, rgba(185, 194, 208, 0.18) 100%)",
@@ -872,7 +872,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                   )}
 
                   {/* BOTTOM TWO SQUIRCLE CARDS */}
-                  <div className="grid grid-cols-2 gap-3.5 w-full mt-4">
+                  <div className="grid grid-cols-2 gap-3 w-full mt-4">
                     {/* Bottom-Left: Swipeable Protocol Squircle (Cardio -> Daily -> Flexibility) */}
                     <motion.div
                       drag="x"
@@ -886,7 +886,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         }
                       }}
                       onClick={() => setRoutineMode(activeProto.id)}
-                      className="relative overflow-hidden rounded-[2.4rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all select-none shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                      className="relative overflow-hidden rounded-[3rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all select-none shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
                       style={{
                         background:
                           "linear-gradient(180deg, rgba(24, 26, 31, 0.85) 0%, rgba(18, 20, 24, 0.75) 55%, rgba(175, 184, 200, 0.16) 100%)",
@@ -925,7 +925,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                     <button
                       type="button"
                       onClick={() => setShowCalendar(true)}
-                      className="relative overflow-hidden rounded-[2.4rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                      className="relative overflow-hidden rounded-[3rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
                       style={{
                         background:
                           "linear-gradient(180deg, rgba(24, 26, 31, 0.85) 0%, rgba(18, 20, 24, 0.75) 55%, rgba(175, 184, 200, 0.16) 100%)",
