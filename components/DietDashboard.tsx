@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Plus, Loader2, RefreshCw, WifiOff, Mic, Pencil, X, Save } from 'lucide-react';
+import { Search, Plus, Loader2, RefreshCw, WifiOff, Mic, Pencil, X, Save, Flame } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { getAuthHeaders } from '@/lib/utils';
 import { RecalculateMacrosModal } from '@/components/RecalculateMacrosModal';
@@ -463,171 +463,168 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
         )}
       </AnimatePresence>
 
-      {/* Hero Summary Card */}
-      <div
-        className="rounded-[2.4rem] p-6 relative overflow-hidden border border-white/[0.07]"
-        style={{
-          background: "linear-gradient(180deg, #171717 0%, #0c0c0c 100%)",
-          boxShadow:
-            "inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 50px rgba(0, 0, 0, 0.75)",
-        }}
-      >
-        <div className="flex justify-between items-start relative z-10 mb-4">
-          <div>
-            <h2 className="text-xl md:text-2xl font-semibold text-[#CCFF00] tracking-tight leading-tight">
-              {todayFormatted.split(',')[0]},{" "}
-              <span className="text-white font-normal">{todayFormatted.split(',')[1]}</span>
-            </h2>
-            <p className="text-[11px] font-medium text-neutral-400 mt-0.5">
-              Daily Nutrition Target · {plan.calories} kcal
-            </p>
-          </div>
-          {onUpdatePlan && (
-            <button 
-              onClick={() => setShowEditMacros(true)}
-              aria-label="Edit macro targets"
-              className="w-10 h-10 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white hover:bg-white/10 transition-all"
-            >
-              <Pencil size={15} />
-            </button>
-          )}
-        </div>
+      {/* Nutrition Summary Card */}
+      {(() => {
+        const calTarget = Math.max(plan.calories || 1, 1);
+        const pct = Math.min((consumed.calories / calTarget) * 100, 100);
+        const isOver = consumed.calories > plan.calories;
+        const remaining = plan.calories - consumed.calories;
+        const weekday = todayFormatted.split(',')[0];
+        const datePart = todayFormatted.split(',')[1]?.trim() ?? '';
 
-        {/* Circular Gauge */}
-        <div className="relative w-44 h-44 mx-auto flex items-center justify-center z-10 my-2">
+        return (
           <div
-            aria-hidden="true"
-            className="absolute inset-4 rounded-full pointer-events-none"
+            className="rounded-[2.4rem] p-6 relative overflow-hidden"
             style={{
-              background: "radial-gradient(circle, rgba(204, 255, 0, 0.08) 0%, transparent 72%)",
-            }}
-          />
-          <svg viewBox="0 0 192 192" className="absolute inset-0 w-full h-full -rotate-90">
-            <defs>
-              <mask id="gauge-mask">
-                <circle 
-                  cx="96" cy="96" r="80" 
-                  stroke="white" 
-                  strokeWidth="14" 
-                  fill="none" 
-                  strokeDasharray="4 6" 
-                />
-              </mask>
-            </defs>
-            
-            <g mask="url(#gauge-mask)">
-              {/* Background track */}
-              <circle cx="96" cy="96" r="80" stroke="rgba(255,255,255,0.12)" strokeWidth="14" fill="none" />
-              
-              {/* Progress */}
-              <circle 
-                cx="96" cy="96" r="80" 
-                stroke="#CCFF00" 
-                strokeWidth="14" 
-                fill="none" 
-                strokeDasharray={2 * Math.PI * 80} 
-                strokeDashoffset={2 * Math.PI * 80 - (Math.min((consumed.calories / plan.calories) * 100, 100) / 100) * (2 * Math.PI * 80)} 
-                className="transition-all duration-1000 ease-out drop-shadow-[0_0_8px_rgba(204,255,0,0.35)]" 
-              />
-
-              {/* Excess Progress */}
-              {consumed.calories > plan.calories && (
-                <circle 
-                  cx="96" cy="96" r="80" 
-                  stroke="#ef4444" 
-                  strokeWidth="14" 
-                  fill="none" 
-                  strokeDasharray={2 * Math.PI * 80} 
-                  strokeDashoffset={2 * Math.PI * 80 - (Math.min(((consumed.calories - plan.calories) / plan.calories) * 100, 100) / 100) * (2 * Math.PI * 80)} 
-                  className="transition-all duration-1000 ease-out drop-shadow-[0_0_8px_rgba(239,68,68,0.4)]" 
-                />
-              )}
-            </g>
-          </svg>
-          
-          <div className="text-center flex flex-col items-center justify-center bg-[#121212] border border-white/[0.08] rounded-full w-28 h-28 shadow-xl z-20">
-            <div className="text-lg font-semibold text-white tracking-tight">{consumed.calories} <span className="text-[10px] text-neutral-400 font-normal">kcal</span></div>
-            {consumed.calories > plan.calories ? (
-              <div className="text-[9px] font-medium text-red-400 uppercase tracking-wider mt-0.5">{consumed.calories - plan.calories} over</div>
-            ) : (
-              <div className="text-[9px] font-medium text-neutral-400 uppercase tracking-wider mt-0.5">{plan.calories - consumed.calories} left</div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* 2x2 Macro Pill Squircles (Reference-matched) */}
-      <div className="grid grid-cols-2 gap-3 my-4">
-        {[
-          { label: "Calories", val: `${consumed.calories}`, target: `${plan.calories} kcal`, accent: true },
-          { label: "Protein", val: `${consumed.protein}g`, target: `/ ${plan.protein}g`, accent: false },
-          { label: "Fats", val: `${consumed.fats}g`, target: `/ ${plan.fats}g`, accent: false },
-          { label: "Carbs", val: `${consumed.carbs}g`, target: `/ ${plan.carbs}g`, accent: false },
-        ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-[2rem] border border-white/[0.07] px-5 py-4 flex flex-col justify-between min-h-[86px]"
-            style={{
-              background: item.accent
-                ? "linear-gradient(180deg, #191c12 0%, #0c0c0c 100%)"
-                : "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+              background:
+                "radial-gradient(ellipse at 50% 112%, rgba(204, 255, 0, 0.72) 0%, rgba(154, 205, 0, 0.34) 36%, rgba(8, 10, 6, 0.96) 72%), radial-gradient(ellipse at 50% -10%, rgba(204, 255, 0, 0.16) 0%, transparent 45%), #070806",
               boxShadow:
-                "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 30px rgba(0, 0, 0, 0.6)",
+                "inset 0 0 0 1px rgba(204, 255, 0, 0.22), inset 0 -20px 44px rgba(180, 235, 0, 0.20), 0 24px 60px rgba(0, 0, 0, 0.75)",
             }}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium text-neutral-400">{item.label}</span>
-              <span className="text-[10px] font-medium text-neutral-500">{item.target}</span>
+            {/* Top Row: Icon + Day/Date + Edit */}
+            <div className="flex items-center justify-between gap-3 mb-7 relative z-10">
+              <div className="flex items-center gap-3.5">
+                <div
+                  className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
+                  style={{
+                    background: "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.22), rgba(255,255,255,0.06))",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.25)",
+                  }}
+                >
+                  <Flame size={19} className="text-white" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-white tracking-tight leading-tight">
+                    {weekday}
+                  </h2>
+                  <p className="text-xs font-medium text-white/55 mt-0.5">
+                    {datePart}
+                  </p>
+                </div>
+              </div>
+
+              {onUpdatePlan && (
+                <button
+                  onClick={() => setShowEditMacros(true)}
+                  aria-label="Edit macro targets"
+                  className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-all"
+                >
+                  <Pencil size={14} />
+                </button>
+              )}
             </div>
-            <div className={`text-2xl font-normal tracking-tight mt-1 leading-none ${item.accent ? "text-[#CCFF00]" : "text-white"}`}>
-              {item.val}
+
+            {/* Middle 3-Stat Macro Row */}
+            <div className="grid grid-cols-3 gap-2 mb-6 relative z-10">
+              <div>
+                <div className="text-xl font-bold text-white tracking-tight leading-none">
+                  {consumed.protein}g
+                </div>
+                <div className="text-[11px] font-medium text-white/55 mt-1">
+                  protein · {plan.protein}g
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-xl font-bold text-white tracking-tight leading-none">
+                  {consumed.fats}g
+                </div>
+                <div className="text-[11px] font-medium text-white/55 mt-1">
+                  fats · {plan.fats}g
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-xl font-bold text-white tracking-tight leading-none">
+                  {consumed.carbs}g
+                </div>
+                <div className="text-[11px] font-medium text-white/55 mt-1">
+                  carbs · {plan.carbs}g
+                </div>
+              </div>
+            </div>
+
+            {/* Striped Glowing Progress Bar */}
+            <div
+              className="relative w-full h-12 rounded-2xl overflow-hidden mb-6 z-10"
+              style={{
+                background: "rgba(204, 255, 0, 0.14)",
+                boxShadow: "inset 0 0 0 1px rgba(204, 255, 0, 0.22)",
+              }}
+            >
+              <div
+                className="h-full rounded-2xl transition-all duration-700 ease-out"
+                style={{
+                  width: `${pct}%`,
+                  backgroundImage: isOver
+                    ? "repeating-linear-gradient(-55deg, rgba(239, 68, 68, 0.95) 0px, rgba(239, 68, 68, 0.95) 11px, rgba(220, 38, 38, 0.85) 11px, rgba(220, 38, 38, 0.85) 22px)"
+                    : "repeating-linear-gradient(-55deg, rgba(217, 255, 64, 0.96) 0px, rgba(217, 255, 64, 0.96) 11px, rgba(178, 232, 0, 0.88) 11px, rgba(178, 232, 0, 0.88) 22px)",
+                  boxShadow: isOver
+                    ? "0 0 24px rgba(239, 68, 68, 0.5)"
+                    : "0 0 26px rgba(204, 255, 0, 0.55)",
+                }}
+              />
+            </div>
+
+            {/* Bottom Row: Big Calories + Remaining Badge */}
+            <div className="flex items-end justify-between gap-3 relative z-10">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-4xl font-bold text-white tracking-tight leading-none">
+                  {consumed.calories.toLocaleString()}
+                </span>
+                <span className="text-xs font-medium text-white/75">kcal</span>
+              </div>
+
+              <div
+                className="px-3.5 py-2 rounded-2xl text-xs font-bold tracking-tight"
+                style={{
+                  background: isOver
+                    ? "rgba(239, 68, 68, 0.28)"
+                    : "rgba(255, 255, 255, 0.20)",
+                  color: "#ffffff",
+                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22)",
+                }}
+              >
+                {isOver ? `${consumed.calories - plan.calories} over` : `${remaining} left`}
+              </div>
             </div>
           </div>
-        ))}
-      </div>
+        );
+      })()}
 
-      {/* Logging Panel */}
-      <div
-        className="rounded-[2.2rem] border border-white/[0.07] overflow-hidden"
-        style={{
-          background: "linear-gradient(180deg, #151515 0%, #0b0b0b 100%)",
-          boxShadow:
-            "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
-        }}
-      >
-        <div className="p-3 pb-0 flex gap-1.5 overflow-x-auto custom-scrollbar">
+      <div className="bg-[#121212] border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="grid grid-cols-3 md:flex md:flex-row border-b border-neutral-800">
           <button 
             onClick={function() { setActiveTab("quick"); }}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-medium transition-colors ${activeTab === "quick" ? "bg-white text-black" : "bg-white/[0.04] text-neutral-400 hover:text-white"}`}
+            className={"md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-b md:border-b-0 border-neutral-800 " + (activeTab === "quick" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950")}
           >
             Quick Add
           </button>
           <button 
             onClick={function() { setActiveTab("history"); }}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-medium transition-colors ${activeTab === "history" ? "bg-white text-black" : "bg-white/[0.04] text-neutral-400 hover:text-white"}`}
+            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-b md:border-b-0 border-neutral-800 ${activeTab === "history" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
           >
             History
           </button>
           <button 
             onClick={function() { setActiveTab("search"); }}
             disabled={effectivelyOffline}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-medium transition-colors ${activeTab === "search" ? "bg-white text-black" : "bg-white/[0.04] text-neutral-400 hover:text-white"} ${effectivelyOffline ? "opacity-30 cursor-not-allowed" : ""}`}
+            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-b md:border-b-0 md:border-r border-neutral-800 ${activeTab === "search" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"} ${effectivelyOffline ? "opacity-30 cursor-not-allowed" : ""}`}
           >
             Database
           </button>
           <button 
             onClick={function() { setActiveTab("ai-text"); }}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-medium transition-colors flex items-center gap-1.5 ${activeTab === "ai-text" ? "bg-white text-black" : "bg-white/[0.04] text-neutral-400 hover:text-white"}`}
+            className={`col-span-1 md:col-span-auto md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-neutral-800 md:border-none flex items-center justify-center gap-1.5 ${activeTab === "ai-text" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
           >
             <span>AI Text</span>
-            <span className={`text-[9px] font-semibold lowercase ${activeTab === "ai-text" ? "text-black/60" : "text-[#CCFF00]/80"}`}>pro</span>
+            <span className="text-white font-bold text-[9px] md:text-[10px] lowercase">pro</span>
           </button>
           <button 
             onClick={function() { setActiveTab("ai"); }}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-medium transition-colors flex items-center gap-1.5 ${activeTab === "ai" ? "bg-white text-black" : "bg-white/[0.04] text-neutral-400 hover:text-white"}`}
+            className={`col-span-2 md:col-span-auto md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-1.5 ${activeTab === "ai" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
           >
             <span>AI Scan</span>
-            <span className={`text-[9px] font-semibold lowercase ${activeTab === "ai" ? "text-black/60" : "text-[#CCFF00]/80"}`}>pro</span>
+            <span className="text-white font-bold text-[9px] md:text-[10px] lowercase">pro</span>
           </button>
         </div>
 
