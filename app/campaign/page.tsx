@@ -525,7 +525,13 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
   }
 
   return (
-    <main className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${inter.className}`}>
+    <main
+      className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${inter.className}`}
+      style={{
+        fontFamily:
+          '"Helvetica Now Display", "Helvetica Now Text", "Helvetica Neue", Helvetica, sans-serif',
+      }}
+    >
       
       {/* Cinematic Background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
