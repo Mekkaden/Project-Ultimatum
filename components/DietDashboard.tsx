@@ -543,32 +543,47 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
               </div>
             </div>
 
-            {/* Striped Glowing Progress Bar */}
+            {/* Liquid-Light Rim-Lit Progress Bar */}
             <div
-              className="relative w-full h-11 rounded-[14px] overflow-hidden mb-6 z-10"
+              className="relative w-full h-12 rounded-2xl overflow-hidden mb-6 z-10"
               style={{
-                background: "rgba(204, 255, 0, 0.09)",
+                background:
+                  "radial-gradient(ellipse at 95% 85%, rgba(204, 255, 0, 0.28) 0%, rgba(10, 12, 6, 0.92) 55%), #070805",
+                boxShadow: isOver
+                  ? "inset 0 0 0 1px rgba(239, 68, 68, 0.45), 0 0 20px rgba(239, 68, 68, 0.15)"
+                  : "inset 0 0 0 1px rgba(204, 255, 0, 0.32), inset 0 1px 0 rgba(236, 252, 203, 0.25), 0 0 22px rgba(204, 255, 0, 0.14)",
               }}
             >
+              {/* Flowing Progress Fill */}
               <div
-                className="h-full rounded-[14px] transition-all duration-700 ease-out relative overflow-hidden"
+                className="h-full rounded-2xl transition-all duration-700 ease-out relative overflow-hidden"
                 style={{
                   width: `${pct}%`,
                   background: isOver
-                    ? "linear-gradient(90deg, #dc2626 0%, #f87171 100%)"
-                    : "linear-gradient(90deg, #84cc16 0%, #bef264 65%, #ecfccb 100%)",
+                    ? "linear-gradient(105deg, rgba(254, 202, 202, 0.95) 0%, rgba(239, 68, 68, 0.85) 38%, rgba(127, 29, 29, 0.72) 78%, rgba(24, 10, 10, 0.4) 100%)"
+                    : "linear-gradient(105deg, rgba(236, 252, 203, 0.96) 0%, rgba(204, 255, 0, 0.88) 32%, rgba(101, 163, 13, 0.65) 70%, rgba(15, 22, 6, 0.35) 100%)",
                   boxShadow: isOver
-                    ? "0 0 24px rgba(239, 68, 68, 0.5)"
-                    : "inset -3px 0 12px rgba(255, 255, 255, 0.45), 0 0 24px rgba(204, 255, 0, 0.5)",
+                    ? "inset 0 1px 1px rgba(255,255,255,0.6), 0 0 28px rgba(239, 68, 68, 0.45)"
+                    : "inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -1px 2px rgba(204, 255, 0, 0.45), 0 0 28px rgba(204, 255, 0, 0.45)",
                 }}
               >
-                <div
-                  className="absolute inset-0 opacity-25"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.45) 0px, rgba(255, 255, 255, 0.45) 8px, transparent 8px, transparent 18px)",
-                  }}
-                />
+                {/* Organic Silk Light Wave */}
+                <svg
+                  viewBox="0 0 300 48"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
+                >
+                  <path
+                    d="M0,34 C55,14 115,44 185,22 C235,6 270,26 300,18 L300,48 L0,48 Z"
+                    fill={isOver ? "rgba(254, 202, 202, 0.25)" : "rgba(236, 252, 203, 0.28)"}
+                  />
+                  <path
+                    d="M0,34 C55,14 115,44 185,22 C235,6 270,26 300,18"
+                    fill="none"
+                    stroke={isOver ? "rgba(255,255,255,0.5)" : "rgba(255, 255, 255, 0.6)"}
+                    strokeWidth="1.2"
+                  />
+                </svg>
               </div>
             </div>
 
