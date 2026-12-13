@@ -531,18 +531,18 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <motion.img 
           key={routineMode}
-          initial={{ opacity: 0.26 }}
-          animate={{ opacity: 0.26 }}
+          initial={{ opacity: 0.38 }}
+          animate={{ opacity: 0.38 }}
           transition={{ duration: 0 }}
           src={routineMode === "cardio" ? "/new%20images/cardio2.jpg" : routineMode === "habits" ? "/NEWCOVERS/habits-bg-v2.png" : routineMode === "flexibility" ? "/leopard5343.jpg" : "/new%20images/routinemain.jpg"} 
-          className="w-full h-full object-cover object-[center_65%] grayscale-[75%] blur-[1px] scale-[1.03]"
+          className="w-full h-full object-cover object-[center_65%] grayscale-[55%] blur-[1px] scale-[1.03]"
           style={{ transform: "translateZ(0)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/88" />
         <div
           className="absolute inset-0"
           style={{
-            background: "radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, 0.88) 100%)",
+            background: "radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.65) 100%)",
           }}
         />
       </div>
