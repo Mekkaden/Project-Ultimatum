@@ -477,9 +477,9 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
             className="rounded-[2.4rem] p-6 relative overflow-hidden"
             style={{
               background:
-                "radial-gradient(ellipse at 50% 112%, rgba(204, 255, 0, 0.72) 0%, rgba(154, 205, 0, 0.34) 36%, rgba(8, 10, 6, 0.96) 72%), radial-gradient(ellipse at 50% -10%, rgba(204, 255, 0, 0.16) 0%, transparent 45%), #070806",
+                "radial-gradient(ellipse at 50% 115%, rgba(204, 255, 0, 0.72) 0%, rgba(154, 205, 0, 0.30) 34%, rgba(6, 6, 6, 0.98) 66%), #050505",
               boxShadow:
-                "inset 0 0 0 1px rgba(204, 255, 0, 0.22), inset 0 -20px 44px rgba(180, 235, 0, 0.20), 0 24px 60px rgba(0, 0, 0, 0.75)",
+                "inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 -20px 44px rgba(180, 235, 0, 0.22), 0 24px 60px rgba(0, 0, 0, 0.75)",
             }}
           >
             {/* Top Row: Icon + Day/Date + Edit */}
@@ -545,24 +545,31 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
 
             {/* Striped Glowing Progress Bar */}
             <div
-              className="relative w-full h-12 rounded-2xl overflow-hidden mb-6 z-10"
+              className="relative w-full h-11 rounded-[14px] overflow-hidden mb-6 z-10"
               style={{
-                background: "rgba(204, 255, 0, 0.14)",
-                boxShadow: "inset 0 0 0 1px rgba(204, 255, 0, 0.22)",
+                background: "rgba(204, 255, 0, 0.09)",
               }}
             >
               <div
-                className="h-full rounded-2xl transition-all duration-700 ease-out"
+                className="h-full rounded-[14px] transition-all duration-700 ease-out relative overflow-hidden"
                 style={{
                   width: `${pct}%`,
-                  backgroundImage: isOver
-                    ? "repeating-linear-gradient(-55deg, rgba(239, 68, 68, 0.95) 0px, rgba(239, 68, 68, 0.95) 11px, rgba(220, 38, 38, 0.85) 11px, rgba(220, 38, 38, 0.85) 22px)"
-                    : "repeating-linear-gradient(-55deg, rgba(217, 255, 64, 0.96) 0px, rgba(217, 255, 64, 0.96) 11px, rgba(178, 232, 0, 0.88) 11px, rgba(178, 232, 0, 0.88) 22px)",
+                  background: isOver
+                    ? "linear-gradient(90deg, #dc2626 0%, #f87171 100%)"
+                    : "linear-gradient(90deg, #84cc16 0%, #bef264 65%, #ecfccb 100%)",
                   boxShadow: isOver
                     ? "0 0 24px rgba(239, 68, 68, 0.5)"
-                    : "0 0 26px rgba(204, 255, 0, 0.55)",
+                    : "inset -3px 0 12px rgba(255, 255, 255, 0.45), 0 0 24px rgba(204, 255, 0, 0.5)",
                 }}
-              />
+              >
+                <div
+                  className="absolute inset-0 opacity-25"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.45) 0px, rgba(255, 255, 255, 0.45) 8px, transparent 8px, transparent 18px)",
+                  }}
+                />
+              </div>
             </div>
 
             {/* Bottom Row: Big Calories + Remaining Badge */}
