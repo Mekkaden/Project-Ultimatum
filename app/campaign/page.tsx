@@ -755,13 +755,13 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                     {timelineDays.length > 2 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-8 -top-5 h-20 rounded-[3rem] border border-white/10 bg-[#121317]/95 pointer-events-none"
+                        className="absolute inset-x-8 -top-5 h-20 rounded-[3rem] border border-white/[0.04] bg-[#0a0a0a] pointer-events-none"
                       />
                     )}
                     {timelineDays.length > 1 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-4 -top-2.5 h-20 rounded-[3rem] border border-white/15 bg-[#191b20]/95 pointer-events-none"
+                        className="absolute inset-x-4 -top-2.5 h-20 rounded-[3rem] border border-white/[0.06] bg-[#101010] pointer-events-none"
                       />
                     )}
 
@@ -781,10 +781,11 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/20 backdrop-blur-md p-7 shadow-[0_24px_60px_rgba(0,0,0,0.72)] select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        background:
-                          "linear-gradient(180deg, rgba(24, 26, 31, 0.88) 0%, rgba(16, 18, 22, 0.78) 54%, rgba(185, 194, 208, 0.18) 100%)",
+                        background: "linear-gradient(180deg, #171717 0%, #0c0c0c 100%)",
+                        boxShadow:
+                          "inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Top Row */}
@@ -834,12 +835,12 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         </p>
                       </div>
 
-                      {/* Centered Glass Pill CTA */}
+                      {/* Centered CTA Pill */}
                       <div className="flex justify-center pt-2">
                         <button
                           type="button"
                           onClick={() => openDay(safeIdx)}
-                          className="px-7 py-3 rounded-full bg-white/15 border border-white/35 text-white text-sm font-medium flex items-center justify-center gap-2 shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:bg-white/25 active:scale-[0.98] transition-all"
+                          className="px-7 py-3 rounded-full bg-white text-black text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(0,0,0,0.6)] hover:bg-neutral-200 active:scale-[0.98] transition-all"
                           suppressHydrationWarning
                         >
                           <Play size={14} fill="currentColor" />
@@ -891,10 +892,11 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         }
                       }}
                       onClick={() => setRoutineMode(activeProto.id)}
-                      className="relative overflow-hidden rounded-[3rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all select-none shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                      className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all select-none"
                       style={{
-                        background:
-                          "linear-gradient(180deg, rgba(24, 26, 31, 0.85) 0%, rgba(18, 20, 24, 0.75) 55%, rgba(175, 184, 200, 0.16) 100%)",
+                        background: "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        boxShadow:
+                          "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
@@ -930,10 +932,11 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                     <button
                       type="button"
                       onClick={() => setShowCalendar(true)}
-                      className="relative overflow-hidden rounded-[3rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                      className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all"
                       style={{
-                        background:
-                          "linear-gradient(180deg, rgba(24, 26, 31, 0.85) 0%, rgba(18, 20, 24, 0.75) 55%, rgba(175, 184, 200, 0.16) 100%)",
+                        background: "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        boxShadow:
+                          "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
