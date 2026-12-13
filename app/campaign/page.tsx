@@ -784,9 +784,10 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       transition={{ duration: 0.18 }}
                       className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        background: "linear-gradient(180deg, #171717 0%, #0c0c0c 100%)",
+                        background:
+                          "radial-gradient(ellipse at 50% 118%, rgba(220, 220, 220, 0.22) 0%, rgba(150, 150, 150, 0.08) 34%, rgba(10, 10, 10, 0.98) 66%), #060606",
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -18px 36px rgba(255, 255, 255, 0.05), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Top Row */}
@@ -897,9 +898,10 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       onClick={() => setRoutineMode(activeProto.id)}
                       className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all select-none"
                       style={{
-                        background: "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        background:
+                          "radial-gradient(ellipse at 50% 118%, rgba(215, 215, 215, 0.18) 0%, rgba(145, 145, 145, 0.07) 36%, rgba(10, 10, 10, 0.98) 68%), #060606",
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
+                          "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -14px 28px rgba(255, 255, 255, 0.04), 0 20px 44px rgba(0, 0, 0, 0.78)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
@@ -937,9 +939,10 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       onClick={() => setShowCalendar(true)}
                       className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all"
                       style={{
-                        background: "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        background:
+                          "radial-gradient(ellipse at 50% 118%, rgba(215, 215, 215, 0.18) 0%, rgba(145, 145, 145, 0.07) 36%, rgba(10, 10, 10, 0.98) 68%), #060606",
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
+                          "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -14px 28px rgba(255, 255, 255, 0.04), 0 20px 44px rgba(0, 0, 0, 0.78)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
