@@ -543,45 +543,58 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
               </div>
             </div>
 
-            {/* Liquid-Light Rim-Lit Progress Bar */}
+            {/* Silk Wave Progress Bar */}
             <div
-              className="relative w-full h-12 rounded-2xl overflow-hidden mb-6 z-10"
+              className="relative w-full h-11 rounded-[14px] overflow-hidden mb-6 z-10"
               style={{
-                background:
-                  "radial-gradient(ellipse at 95% 85%, rgba(204, 255, 0, 0.28) 0%, rgba(10, 12, 6, 0.92) 55%), #070805",
-                boxShadow: isOver
-                  ? "inset 0 0 0 1px rgba(239, 68, 68, 0.45), 0 0 20px rgba(239, 68, 68, 0.15)"
-                  : "inset 0 0 0 1px rgba(204, 255, 0, 0.32), inset 0 1px 0 rgba(236, 252, 203, 0.25), 0 0 22px rgba(204, 255, 0, 0.14)",
+                background: "rgba(204, 255, 0, 0.08)",
+                boxShadow: "inset 0 0 0 1px rgba(204, 255, 0, 0.14)",
               }}
             >
-              {/* Flowing Progress Fill */}
               <div
-                className="h-full rounded-2xl transition-all duration-700 ease-out relative overflow-hidden"
+                className="h-full rounded-[14px] transition-all duration-700 ease-out relative overflow-hidden"
                 style={{
                   width: `${pct}%`,
                   background: isOver
-                    ? "linear-gradient(105deg, rgba(254, 202, 202, 0.95) 0%, rgba(239, 68, 68, 0.85) 38%, rgba(127, 29, 29, 0.72) 78%, rgba(24, 10, 10, 0.4) 100%)"
-                    : "linear-gradient(105deg, rgba(236, 252, 203, 0.96) 0%, rgba(204, 255, 0, 0.88) 32%, rgba(101, 163, 13, 0.65) 70%, rgba(15, 22, 6, 0.35) 100%)",
+                    ? "linear-gradient(90deg, #991b1b 0%, #ef4444 100%)"
+                    : "linear-gradient(90deg, #4d7c0f 0%, #84cc16 55%, #bef264 100%)",
                   boxShadow: isOver
-                    ? "inset 0 1px 1px rgba(255,255,255,0.6), 0 0 28px rgba(239, 68, 68, 0.45)"
-                    : "inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -1px 2px rgba(204, 255, 0, 0.45), 0 0 28px rgba(204, 255, 0, 0.45)",
+                    ? "inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 24px rgba(239, 68, 68, 0.5)"
+                    : "inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 24px rgba(204, 255, 0, 0.45)",
                 }}
               >
-                {/* Organic Silk Light Wave */}
                 <svg
-                  viewBox="0 0 300 48"
+                  viewBox="0 0 320 48"
                   preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none opacity-65"
+                  className="absolute inset-0 w-full h-full pointer-events-none"
                 >
+                  <defs>
+                    <linearGradient id="wave-ribbon-1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor={isOver ? "#fca5a5" : "#ecfccb"} stopOpacity="0.45" />
+                      <stop offset="100%" stopColor={isOver ? "#dc2626" : "#65a30d"} stopOpacity="0.12" />
+                    </linearGradient>
+                    <linearGradient id="wave-ribbon-2" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stopColor={isOver ? "#7f1d1d" : "#365314"} stopOpacity="0.45" />
+                      <stop offset="100%" stopColor={isOver ? "#f87171" : "#d9f99d"} stopOpacity="0.35" />
+                    </linearGradient>
+                  </defs>
                   <path
-                    d="M0,34 C55,14 115,44 185,22 C235,6 270,26 300,18 L300,48 L0,48 Z"
-                    fill={isOver ? "rgba(254, 202, 202, 0.25)" : "rgba(236, 252, 203, 0.28)"}
+                    d="M0,14 C75,32 145,-4 225,18 C270,30 300,10 320,16 L320,48 L0,48 Z"
+                    fill="url(#wave-ribbon-2)"
+                    stroke="rgba(255,255,255,0.22)"
+                    strokeWidth="0.9"
                   />
                   <path
-                    d="M0,34 C55,14 115,44 185,22 C235,6 270,26 300,18"
-                    fill="none"
-                    stroke={isOver ? "rgba(255,255,255,0.5)" : "rgba(255, 255, 255, 0.6)"}
-                    strokeWidth="1.2"
+                    d="M0,30 C85,6 160,44 245,20 C285,8 305,28 320,24 L320,48 L0,48 Z"
+                    fill="url(#wave-ribbon-1)"
+                    stroke="rgba(255,255,255,0.32)"
+                    strokeWidth="0.9"
+                  />
+                  <path
+                    d="M0,22 C55,22 95,4 135,0 L0,0 Z"
+                    fill="url(#wave-ribbon-1)"
+                    stroke="rgba(255,255,255,0.28)"
+                    strokeWidth="0.8"
                   />
                 </svg>
               </div>
