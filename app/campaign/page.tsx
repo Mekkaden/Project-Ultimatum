@@ -649,15 +649,27 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
         ) : (
           <>
             {/* Minimal Top Header */}
-            <div className="mb-8 text-center flex flex-col items-center gap-3">
-              <div className="text-[10px] font-semibold tracking-[0.32em] uppercase text-white/45 mt-2">
-                Active Directive
-              </div>
-              <h1 className="text-2xl md:text-3xl font-bold uppercase tracking-[0.14em] text-white">
-                {routineMode === "resistance" ? (
-                  displayCampaign.title.match(/\(([^)]+)\)/) ? displayCampaign.title.match(/\(([^)]+)\)/)?.[1] : (displayCampaign.title.includes(':') ? displayCampaign.title.split(':')[1].trim() : displayCampaign.title)
-                ) : routineMode === "cardio" ? "Cardio Protocol" : routineMode === "flexibility" ? "Flexibility Protocol" : "Daily Protocol"}
+            <div className="mb-6 text-center flex flex-col items-center gap-1.5">
+              <h1 className="text-xl md:text-2xl font-medium tracking-tight text-white">
+                {routineMode === "resistance"
+                  ? "Today"
+                  : routineMode === "cardio"
+                  ? "Cardio"
+                  : routineMode === "flexibility"
+                  ? "Flexibility"
+                  : "Daily"}
               </h1>
+              {routineMode === "resistance" && (
+                <div className="text-[11px] font-medium text-white/45" suppressHydrationWarning>
+                  {mounted && campaign?.id === "custom-code-split"
+                    ? "Custom Split"
+                    : displayCampaign.title.match(/\(([^)]+)\)/)
+                    ? displayCampaign.title.match(/\(([^)]+)\)/)?.[1]
+                    : displayCampaign.title.includes(":")
+                    ? displayCampaign.title.split(":")[1].trim()
+                    : displayCampaign.title}
+                </div>
+              )}
             </div>
 
         {/* Content based on Mode */}
