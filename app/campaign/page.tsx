@@ -528,7 +528,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
     <main
       className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${inter.className}`}
       style={{
-        fontFamily: '"Proxima Nova", "ProximaNova", sans-serif',
+        fontFamily: '"Clan Pro", "FF Clan Pro", "ClanPro", sans-serif',
       }}
     >
       
