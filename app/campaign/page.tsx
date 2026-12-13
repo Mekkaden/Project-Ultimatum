@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { montserrat } from "@/app/fonts";
 import { useRouter } from "next/navigation";
-import { Lock, CheckCircle2, Play, ChevronRight, ChevronLeft, X, AlertTriangle, Dumbbell, Heart, LogOut, Loader2, Info, BookOpen, PlayCircle, Settings, CheckSquare, Accessibility, Activity, RefreshCw, Layers, CalendarRange, SkipForward } from "lucide-react";
+import { Lock, CheckCircle2, Play, ChevronRight, ChevronLeft, X, AlertTriangle, Dumbbell, Heart, LogOut, Loader2, Info, BookOpen, PlayCircle, Settings, CheckSquare, Accessibility, Activity, RefreshCw, Layers, CalendarRange, Calendar, SkipForward } from "lucide-react";
 import { useOfflineSession } from "../../lib/useOfflineSession";
 
 import { CAMPAIGN_5_DAY, CAMPAIGN_CUSTOM, WorkoutDay, Campaign } from "../../lib/workout-data";
@@ -17,6 +17,7 @@ import { TrainingGuideModal } from "../../components/TrainingGuideModal";
 import { InPlaceConfigModal } from "../../components/InPlaceConfigModal";
 import CardioTracker from "../../components/CardioTracker";
 import HabitTracker from "../../components/HabitTracker";
+import { WorkoutCalendar } from "../../components/WorkoutCalendar";
 import {
   isDayComplete,
   isDayRecorded,
@@ -87,10 +88,15 @@ export default function CampaignPage() {
   const [mounted, setMounted] = useState(false);
   const [deckIndex, setDeckIndex] = useState(0);
   const [protocolCardIndex, setProtocolCardIndex] = useState(0);
+  const [showCalendar, setShowCalendar] = useState(false);
   const router = useRouter();
 
-  // Hardware back returns from sub-protocols (Cardio/Daily/Flex) to the main deck.
+  // Hardware back closes Calendar first, then returns from sub-protocols to the main deck.
   useHardwareBack(() => {
+    if (showCalendar) {
+      setShowCalendar(false);
+      return true;
+    }
     if (routineMode !== "resistance") {
       setRoutineMode("resistance");
       return true;
@@ -525,14 +531,20 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <motion.img 
           key={routineMode}
-          initial={{ opacity: 0.42 }}
-          animate={{ opacity: 0.42 }}
+          initial={{ opacity: 0.26 }}
+          animate={{ opacity: 0.26 }}
           transition={{ duration: 0 }}
           src={routineMode === "cardio" ? "/new%20images/cardio2.jpg" : routineMode === "habits" ? "/NEWCOVERS/habits-bg-v2.png" : routineMode === "flexibility" ? "/leopard5343.jpg" : "/new%20images/routinemain.jpg"} 
-          className="w-full h-full object-cover object-[center_65%] grayscale-[50%] blur-[1.5px] scale-[1.03]"
+          className="w-full h-full object-cover object-[center_65%] grayscale-[75%] blur-[1px] scale-[1.03]"
           style={{ transform: "translateZ(0)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/20 to-black/90"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/95" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, 0.88) 100%)",
+          }}
+        />
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col relative z-10">
@@ -726,13 +738,13 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                     {timelineDays.length > 2 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-7 -top-5 h-16 rounded-[2.4rem] border border-white/15 bg-[#2a3140]/70 pointer-events-none"
+                        className="absolute inset-x-7 -top-5 h-16 rounded-[2.4rem] border border-white/10 bg-[#121317]/95 pointer-events-none"
                       />
                     )}
                     {timelineDays.length > 1 && (
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-3.5 -top-2.5 h-16 rounded-[2.4rem] border border-white/20 bg-[#323a4c]/80 pointer-events-none"
+                        className="absolute inset-x-3.5 -top-2.5 h-16 rounded-[2.4rem] border border-white/15 bg-[#191b20]/95 pointer-events-none"
                       />
                     )}
 
@@ -752,17 +764,19 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[285px] flex flex-col justify-between overflow-hidden rounded-[2.4rem] border border-white/25 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[285px] flex flex-col justify-between overflow-hidden rounded-[2.4rem] border border-white/20 backdrop-blur-md p-7 shadow-[0_24px_60px_rgba(0,0,0,0.72)] select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        background: isUpNext
-                          ? "linear-gradient(180deg, rgba(56, 68, 92, 0.78) 0%, rgba(102, 98, 118, 0.62) 52%, rgba(210, 128, 88, 0.80) 86%, rgba(225, 108, 48, 0.92) 100%)"
-                          : "linear-gradient(180deg, rgba(52, 58, 74, 0.78) 0%, rgba(86, 88, 104, 0.62) 56%, rgba(140, 130, 135, 0.72) 100%)",
+                        background:
+                          "linear-gradient(180deg, rgba(24, 26, 31, 0.88) 0%, rgba(16, 18, 22, 0.78) 54%, rgba(185, 194, 208, 0.18) 100%)",
                       }}
                     >
                       {/* Top Row */}
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-medium text-white/75">
-                          Day {activeDay.dayNumber} · {isDoneToday ? "Completed" : isUpNext ? "Up Next" : "Split Preview"}
+                          Day {activeDay.dayNumber} ·{" "}
+                          <span className={isDoneToday ? "text-emerald-400" : isUpNext ? "text-white" : "text-white/60"}>
+                            {isDoneToday ? "Completed" : isUpNext ? "Up Next" : "Split Preview"}
+                          </span>
                         </span>
 
                         {isUpNext && timelineDays.length > 1 ? (
@@ -837,8 +851,8 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                             i === safeIdx
                               ? "w-5 bg-white"
                               : i === todaysIndex
-                              ? "w-1.5 bg-amber-300/75"
-                              : "w-1.5 bg-white/30 hover:bg-white/50"
+                              ? "w-1.5 bg-white/65"
+                              : "w-1.5 bg-white/25 hover:bg-white/45"
                           }`}
                         />
                       ))}
@@ -860,10 +874,10 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         }
                       }}
                       onClick={() => setRoutineMode(activeProto.id)}
-                      className="relative overflow-hidden rounded-[2.4rem] border border-white/20 p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all select-none shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
+                      className="relative overflow-hidden rounded-[2.4rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all select-none shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
                       style={{
                         background:
-                          "linear-gradient(180deg, rgba(42, 34, 48, 0.78) 0%, rgba(145, 72, 126, 0.68) 62%, rgba(120, 52, 104, 0.85) 100%)",
+                          "linear-gradient(180deg, rgba(24, 26, 31, 0.85) 0%, rgba(18, 20, 24, 0.75) 55%, rgba(175, 184, 200, 0.16) 100%)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
@@ -895,49 +909,43 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       </div>
                     </motion.div>
 
-                    {/* Bottom-Right: Week Progress / Deploy Next Week Squircle */}
+                    {/* Bottom-Right: Calendar & Weekly Progress Squircle */}
                     <button
                       type="button"
-                      onClick={() => {
-                        if (allDaysComplete) {
-                          handleResetWeek();
-                        } else if (campaign?.id === "custom-code-split") {
-                          setIsBuilderMode(true);
-                        } else {
-                          router.push("/splits");
-                        }
-                      }}
-                      className="relative overflow-hidden rounded-[2.4rem] border border-white/20 p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
+                      onClick={() => setShowCalendar(true)}
+                      className="relative overflow-hidden rounded-[2.4rem] border border-white/18 backdrop-blur-md p-5 flex flex-col items-center justify-between text-center min-h-[156px] cursor-pointer hover:border-white/35 active:scale-[0.98] transition-all shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
                       style={{
-                        background: allDaysComplete
-                          ? "linear-gradient(180deg, rgba(34, 52, 46, 0.78) 0%, rgba(45, 130, 98, 0.68) 65%, rgba(28, 105, 76, 0.85) 100%)"
-                          : "linear-gradient(180deg, rgba(46, 40, 42, 0.78) 0%, rgba(138, 106, 98, 0.64) 65%, rgba(175, 108, 82, 0.82) 100%)",
+                        background:
+                          "linear-gradient(180deg, rgba(24, 26, 31, 0.85) 0%, rgba(18, 20, 24, 0.75) 55%, rgba(175, 184, 200, 0.16) 100%)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
-                        {allDaysComplete ? "Block Done" : "This Week"}
+                        Calendar
                       </span>
 
-                      {allDaysComplete ? (
-                        <div className="my-auto text-sm font-medium text-white leading-snug">
-                          Deploy Next Week
-                        </div>
-                      ) : (
-                        <div className="my-auto text-4xl font-normal text-white leading-none" suppressHydrationWarning>
+                      <div className="my-auto flex flex-col items-center gap-1">
+                        <div className="text-4xl font-normal text-white leading-none" suppressHydrationWarning>
                           {completedCount}
-                          <span className="text-lg text-white/50">/{timelineDays.length}</span>
+                          <span className="text-lg text-white/45">/{timelineDays.length}</span>
                         </div>
-                      )}
+                      </div>
 
-                      <span className="text-[11px] font-medium text-white/70" suppressHydrationWarning>
-                        {allDaysComplete
-                          ? "Tap to reset"
-                          : mounted && campaign?.id === "custom-code-split"
-                          ? "Edit Split"
-                          : "Split Library"}
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/65">
+                        <Calendar size={12} />
+                        <span>View Log</span>
                       </span>
                     </button>
                   </div>
+
+                  {allDaysComplete && (
+                    <button
+                      type="button"
+                      onClick={handleResetWeek}
+                      className="mt-4 px-7 py-3 rounded-full bg-white text-black text-xs font-bold uppercase tracking-[0.18em] hover:bg-white/90 transition-all shadow-sm"
+                    >
+                      Deploy Next Week
+                    </button>
+                  )}
                 </div>
               );
             })()}
@@ -1032,6 +1040,21 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
           }
         }}
       />
+
+      {/* Full Screen Calendar Overlay */}
+      <AnimatePresence>
+        {showCalendar && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="fixed inset-0 z-[100] bg-tracker-bg overflow-hidden"
+          >
+            <WorkoutCalendar onClose={() => setShowCalendar(false)} />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </main>
   );
