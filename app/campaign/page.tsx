@@ -785,11 +785,20 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
                         background:
-                          "radial-gradient(ellipse at 50% 118%, rgba(220, 220, 220, 0.22) 0%, rgba(150, 150, 150, 0.08) 34%, rgba(10, 10, 10, 0.98) 66%), #060606",
+                          "radial-gradient(ellipse at 50% 115%, rgba(240, 240, 240, 0.34) 0%, rgba(185, 185, 185, 0.14) 36%, rgba(6, 6, 6, 0.98) 68%), #050505",
                         boxShadow:
-                          "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -18px 36px rgba(255, 255, 255, 0.05), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 -22px 46px rgba(225, 225, 225, 0.12), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
+                      {/* Subtle silver micro-glint along the bottom glow */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 opacity-35"
+                        style={{
+                          backgroundImage:
+                            "radial-gradient(1px 1px at 18% 72%, rgba(255,255,255,0.85), transparent), radial-gradient(1px 1px at 34% 86%, rgba(255,255,255,0.65), transparent), radial-gradient(1.2px 1.2px at 51% 78%, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 67% 88%, rgba(255,255,255,0.7), transparent), radial-gradient(1px 1px at 82% 74%, rgba(255,255,255,0.8), transparent)",
+                        }}
+                      />
                       {/* Top Row */}
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-medium text-white/75">
@@ -899,9 +908,9 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all select-none"
                       style={{
                         background:
-                          "radial-gradient(ellipse at 50% 118%, rgba(215, 215, 215, 0.18) 0%, rgba(145, 145, 145, 0.07) 36%, rgba(10, 10, 10, 0.98) 68%), #060606",
+                          "radial-gradient(ellipse at 50% 118%, rgba(225, 225, 225, 0.24) 0%, rgba(165, 165, 165, 0.09) 38%, rgba(6, 6, 6, 0.98) 70%), #050505",
                         boxShadow:
-                          "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -14px 28px rgba(255, 255, 255, 0.04), 0 20px 44px rgba(0, 0, 0, 0.78)",
+                          "inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 -16px 32px rgba(210, 210, 210, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
@@ -940,9 +949,9 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all"
                       style={{
                         background:
-                          "radial-gradient(ellipse at 50% 118%, rgba(215, 215, 215, 0.18) 0%, rgba(145, 145, 145, 0.07) 36%, rgba(10, 10, 10, 0.98) 68%), #060606",
+                          "radial-gradient(ellipse at 50% 118%, rgba(225, 225, 225, 0.24) 0%, rgba(165, 165, 165, 0.09) 38%, rgba(6, 6, 6, 0.98) 70%), #050505",
                         boxShadow:
-                          "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -14px 28px rgba(255, 255, 255, 0.04), 0 20px 44px rgba(0, 0, 0, 0.78)",
+                          "inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 -16px 32px rgba(210, 210, 210, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
                       }}
                     >
                       <span className="text-xs font-medium text-white/80">
