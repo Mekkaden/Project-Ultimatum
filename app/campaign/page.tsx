@@ -828,7 +828,9 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       {/* Center Title */}
                       <div className="my-auto py-4">
                         <h2 className="text-[30px] leading-[1.12] font-normal tracking-[-0.03em] text-white">
-                          {activeDay.title}
+                          {activeDay.title === activeDay.title.toUpperCase()
+                            ? activeDay.title.replace(/\b\w+/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase())
+                            : activeDay.title}
                         </h2>
                         <p className="text-xs font-normal tracking-[-0.01em] text-white/65 mt-2">
                           {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} working sets`}
