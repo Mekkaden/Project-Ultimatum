@@ -649,8 +649,8 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
         ) : (
           <>
             {/* Minimal Top Header */}
-            <div className="mb-6 text-center flex flex-col items-center gap-1.5">
-              <h1 className="text-xl md:text-2xl font-medium tracking-tight text-white">
+            <div className="mb-6 text-center flex flex-col items-center gap-1">
+              <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white">
                 {routineMode === "resistance"
                   ? "Today"
                   : routineMode === "cardio"
@@ -660,7 +660,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                   : "Daily"}
               </h1>
               {routineMode === "resistance" && (
-                <div className="text-[11px] font-medium text-white/45" suppressHydrationWarning>
+                <div className="text-xs font-medium tracking-tight text-white/45" suppressHydrationWarning>
                   {mounted && campaign?.id === "custom-code-split"
                     ? "Custom Split"
                     : displayCampaign.title.match(/\(([^)]+)\)/)
@@ -776,11 +776,12 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        background: "linear-gradient(180deg, #171717 0%, #0c0c0c 100%)",
+                        background:
+                          "radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.13) 0%, transparent 48%), radial-gradient(ellipse at 50% 100%, rgba(220, 220, 220, 0.16) 0%, transparent 50%), #060606",
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 0 26px rgba(255, 255, 255, 0.13), inset 0 0 64px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Top Row */}
@@ -822,12 +823,12 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
 
                       {/* Center Title */}
                       <div className="my-auto py-4">
-                        <h2 className="text-[30px] leading-[1.12] font-normal tracking-[-0.03em] text-white">
+                        <h2 className="text-[32px] leading-[1.1] font-bold tracking-tight text-white">
                           {activeDay.title === activeDay.title.toUpperCase()
                             ? activeDay.title.replace(/\b\w+/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase())
                             : activeDay.title}
                         </h2>
-                        <p className="text-xs font-normal tracking-[-0.01em] text-white/65 mt-2">
+                        <p className="text-xs font-medium tracking-tight text-white/60 mt-2">
                           {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} working sets`}
                         </p>
                       </div>
@@ -941,9 +942,9 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       </span>
 
                       <div className="my-auto flex flex-col items-center gap-1">
-                        <div className="text-4xl font-normal text-white leading-none" suppressHydrationWarning>
+                        <div className="text-4xl font-bold tracking-tight text-white leading-none" suppressHydrationWarning>
                           {completedCount}
-                          <span className="text-lg text-white/45">/{timelineDays.length}</span>
+                          <span className="text-lg font-medium text-white/45">/{timelineDays.length}</span>
                         </div>
                       </div>
 
