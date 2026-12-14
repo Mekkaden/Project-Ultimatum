@@ -938,7 +938,8 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       onClick={() => setShowCalendar(true)}
                       className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all"
                       style={{
-                        background: "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        background:
+                          "radial-gradient(circle at 50% 52%, rgba(234, 228, 211, 0.045) 0%, transparent 65%), linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
                         boxShadow:
                           "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
                       }}
@@ -948,14 +949,14 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       </span>
 
                       <div className="my-auto flex flex-col items-center gap-1">
-                        <div className="text-4xl font-normal text-white leading-none" suppressHydrationWarning>
+                        <div className="text-4xl font-normal text-[#EAE4D3] leading-none" suppressHydrationWarning>
                           {completedCount}
-                          <span className="text-lg text-white/45">/{timelineDays.length}</span>
+                          <span className="text-lg text-[#52525B]">/{timelineDays.length}</span>
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/65">
-                        <Calendar size={12} />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/55">
+                        <Calendar size={12} className="text-[#EAE4D3]" />
                         <span>View Log</span>
                       </span>
                     </button>
