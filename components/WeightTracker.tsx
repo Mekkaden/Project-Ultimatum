@@ -158,18 +158,17 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
       <div
         style={{
           background:
-            'radial-gradient(ellipse at 50% 112%, rgba(217, 119, 6, 0.34) 0%, rgba(180, 83, 9, 0.14) 38%, rgba(10, 10, 10, 0.98) 72%), #0a0a0a',
-          border: '1px solid rgba(255,255,255,0.09)',
+            'radial-gradient(125% 75% at 50% 108%, rgba(217, 119, 6, 0.30) 0%, rgba(180, 83, 9, 0.14) 40%, rgba(11, 11, 11, 0.98) 76%), #0a0a0a',
+          border: '1px solid rgba(255,255,255,0.08)',
           borderRadius: 32,
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 48px rgba(0,0,0,0.55)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.07), 0 20px 52px rgba(0,0,0,0.6)',
           overflow: 'hidden',
         }}
       >
         {/* ── Header ─────────────────────────────────────── */}
         <div
           style={{
-            padding: '20px 22px 16px',
-            borderBottom: '1px solid rgba(255,255,255,0.06)',
+            padding: '22px 22px 6px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -179,12 +178,11 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
           <div>
             <p
               style={{
-                fontSize: 10,
-                fontWeight: 600,
-                letterSpacing: '0.13em',
-                textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.3)',
-                marginBottom: 5,
+                fontSize: 11,
+                fontWeight: 500,
+                letterSpacing: '0.02em',
+                color: 'rgba(255,255,255,0.42)',
+                marginBottom: 4,
                 lineHeight: 1,
               }}
             >
@@ -192,11 +190,11 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
             </p>
             <h3
               style={{
-                fontSize: 16,
-                fontWeight: 700,
+                fontSize: 20,
+                fontWeight: 600,
                 color: '#ffffff',
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
+                letterSpacing: '-0.025em',
+                lineHeight: 1.1,
                 margin: 0,
               }}
             >
@@ -208,9 +206,8 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
           <div
             style={{
               display: 'inline-flex',
-              background: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 10,
+              background: 'rgba(255,255,255,0.055)',
+              borderRadius: 999,
               padding: 3,
               gap: 2,
             }}
@@ -223,14 +220,14 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                 style={{
                   padding: '6px 12px',
                   fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  borderRadius: 7,
+                  fontWeight: 600,
+                  letterSpacing: '0.04em',
+                  borderRadius: 999,
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
-                  background: unit === u ? 'rgba(255,255,255,0.13)' : 'transparent',
-                  color: unit === u ? '#fff' : 'rgba(255,255,255,0.32)',
+                  background: unit === u ? 'rgba(255,255,255,0.14)' : 'transparent',
+                  color: unit === u ? '#fff' : 'rgba(255,255,255,0.36)',
                   lineHeight: 1,
                 }}
               >
@@ -243,44 +240,65 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
         {/* ── Main Circular Weight Gauge & Input ─────────── */}
         <div
           style={{
-            padding: '26px 22px 24px',
+            padding: '20px 20px 20px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 20,
+            gap: 18,
           }}
         >
           {/* Circular Warm-Amber Ring */}
-          <div style={{ position: 'relative', width: 176, height: 176, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg viewBox="0 0 180 180" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
+          <div
+            style={{
+              position: 'relative',
+              width: 184,
+              height: 184,
+              borderRadius: '50%',
+              background: 'radial-gradient(circle at 50% 42%, rgba(255,255,255,0.045) 0%, rgba(0,0,0,0.32) 72%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg
+              viewBox="0 0 184 184"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                transform: 'rotate(115deg)',
+                filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.24))',
+              }}
+            >
               <defs>
-                <linearGradient id="weight-amber-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ea580c" />
+                <linearGradient id="weight-amber-ring" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#d97706" />
                   <stop offset="55%" stopColor="#f59e0b" />
                   <stop offset="100%" stopColor="#fef3c7" />
                 </linearGradient>
               </defs>
               <circle
-                cx="90"
-                cy="90"
-                r="76"
+                cx="92"
+                cy="92"
+                r="78"
                 fill="none"
-                stroke="rgba(255,255,255,0.08)"
-                strokeWidth="9"
+                stroke="rgba(255,255,255,0.07)"
+                strokeWidth="7.5"
               />
               <circle
-                cx="90"
-                cy="90"
-                r="76"
+                cx="92"
+                cy="92"
+                r="78"
                 fill="none"
                 stroke="url(#weight-amber-ring)"
-                strokeWidth="9"
+                strokeWidth="7.5"
                 strokeLinecap="round"
-                strokeDasharray={2 * Math.PI * 76}
+                strokeDasharray={2 * Math.PI * 78}
                 strokeDashoffset={
                   todaysLog || newWeight
-                    ? 2 * Math.PI * 76 * 0.24
-                    : 2 * Math.PI * 76 * 0.72
+                    ? 2 * Math.PI * 78 * 0.28
+                    : 2 * Math.PI * 78 * 0.42
                 }
                 style={{ transition: 'stroke-dashoffset 0.5s ease' }}
               />
@@ -291,8 +309,8 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                 {todaysLog ? (
                   <span
                     style={{
-                      fontSize: 40,
-                      fontWeight: 800,
+                      fontSize: 42,
+                      fontWeight: 700,
                       color: '#ffffff',
                       letterSpacing: '-0.04em',
                       lineHeight: 1,
@@ -307,20 +325,20 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                     value={newWeight}
                     onChange={(e) => setNewWeight(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleLogWeight()}
-                    placeholder="—"
+                    placeholder="0.0"
                     style={{
                       background: 'transparent',
                       border: 'none',
                       outline: 'none',
-                      fontSize: 40,
-                      fontWeight: 800,
-                      color: '#ffffff',
+                      fontSize: 42,
+                      fontWeight: 700,
+                      color: newWeight ? '#ffffff' : 'rgba(255,255,255,0.28)',
                       letterSpacing: '-0.04em',
                       lineHeight: 1,
                       padding: 0,
                       margin: 0,
                       textAlign: 'center',
-                      width: newWeight ? `${Math.max(2.2, newWeight.length * 0.72 + 0.4)}ch` : '2.2ch',
+                      width: newWeight ? `${Math.max(2.6, newWeight.length * 0.68 + 0.4)}ch` : '3ch',
                       caretColor: '#f59e0b',
                     }}
                   />
@@ -328,15 +346,13 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
               </div>
               <span
                 style={{
-                  fontSize: 11,
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.45)',
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: 'rgba(255,255,255,0.44)',
                   marginTop: 6,
                 }}
               >
-                {todaysLog ? `${unit.toLowerCase()} · logged` : `${unit.toLowerCase()} · tap to enter`}
+                {todaysLog ? `${unit.toLowerCase()} · logged` : `${unit.toLowerCase()} · tap to log`}
               </span>
             </div>
           </div>
@@ -348,11 +364,11 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                 onClick={() => handleUndoWeight(todaysLog.id)}
                 disabled={isDeleting}
                 style={{
-                  padding: '10px 22px',
+                  padding: '9px 22px',
                   borderRadius: 999,
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  background: 'rgba(255,255,255,0.06)',
-                  color: 'rgba(255,255,255,0.65)',
+                  border: 'none',
+                  background: 'rgba(255,255,255,0.08)',
+                  color: 'rgba(255,255,255,0.72)',
                   fontSize: 12,
                   fontWeight: 600,
                   cursor: isDeleting ? 'not-allowed' : 'pointer',
@@ -371,13 +387,13 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                 onClick={handleLogWeight}
                 disabled={isLoggingWeight || !newWeight}
                 style={{
-                  padding: '11px 28px',
+                  padding: '10px 26px',
                   borderRadius: 999,
-                  border: '1px solid rgba(255,255,255,0.16)',
-                  background: newWeight ? '#ffffff' : 'rgba(255,255,255,0.06)',
-                  color: newWeight ? '#000000' : 'rgba(255,255,255,0.3)',
+                  border: 'none',
+                  background: newWeight ? '#ffffff' : 'rgba(255,255,255,0.08)',
+                  color: newWeight ? '#0a0a0a' : 'rgba(255,255,255,0.42)',
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: isLoggingWeight || !newWeight ? 'not-allowed' : 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -425,19 +441,19 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
               <div
                 key={tile.label}
                 style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                  borderRadius: 18,
-                  padding: '12px 10px',
+                  background: 'rgba(255,255,255,0.055)',
+                  border: '1px solid rgba(255,255,255,0.04)',
+                  borderRadius: 20,
+                  padding: '13px 13px',
                 }}
               >
-                <div style={{ fontSize: 10, fontWeight: 500, color: 'rgba(255,255,255,0.45)', marginBottom: 4 }}>
+                <div style={{ fontSize: 11, fontWeight: 500, color: 'rgba(255,255,255,0.46)', marginBottom: 6 }}>
                   {tile.label}
                 </div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: '#ffffff', lineHeight: 1.15 }}>
+                <div style={{ fontSize: 16, fontWeight: 600, color: '#ffffff', lineHeight: 1.15 }}>
                   {tile.value}
                 </div>
-                <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', marginTop: 2 }}>
+                <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.38)', marginTop: 3 }}>
                   {tile.sub}
                 </div>
               </div>
@@ -551,39 +567,37 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
         {weightLogs.length === 1 && (
           <div
             style={{
-              borderTop: '1px solid rgba(255,255,255,0.06)',
-              padding: '14px 22px',
+              padding: '4px 22px 18px',
               textAlign: 'center',
             }}
           >
-            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.32)', margin: 0, lineHeight: 1.55 }}>
+            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.34)', margin: 0, lineHeight: 1.5 }}>
               First entry recorded. Log again tomorrow to unlock trend analytics.
             </p>
           </div>
         )}
+      </div>
 
-        {/* ── Protocol Note ───────────────────────────────── */}
-        <div
+      {/* Subtle Protocol Tip below card */}
+      <div
+        style={{
+          padding: '10px 8px 0',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 7,
+        }}
+      >
+        <Info size={12} style={{ color: 'rgba(255,255,255,0.25)', flexShrink: 0 }} />
+        <span
           style={{
-            borderTop: '1px solid rgba(255,255,255,0.06)',
-            padding: '12px 22px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 9,
+            fontSize: 11,
+            color: 'rgba(255,255,255,0.3)',
+            lineHeight: 1.4,
           }}
         >
-          <Info size={13} style={{ color: 'rgba(255,255,255,0.22)', flexShrink: 0 }} />
-          <span
-            style={{
-              fontSize: 11.5,
-              color: 'rgba(255,255,255,0.28)',
-              lineHeight: 1.5,
-              letterSpacing: '0.01em',
-            }}
-          >
-            Weigh in first thing in the morning, fasted, for accurate trend data.
-          </span>
-        </div>
+          Weigh in first thing in the morning, fasted, for accurate trend data.
+        </span>
       </div>
     </div>
   );
