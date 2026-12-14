@@ -409,7 +409,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
                     type="number"
                     value={editForm.calories}
                     onChange={(e) => setEditForm({ ...editForm, calories: e.target.value })}
-                    className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#e4fcaf] transition-colors"
+                    className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#9ae62e] transition-colors"
                   />
                 </div>
                 <div>
@@ -418,7 +418,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
                     type="number"
                     value={editForm.protein}
                     onChange={(e) => setEditForm({ ...editForm, protein: e.target.value })}
-                    className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#e4fcaf] transition-colors"
+                    className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#9ae62e] transition-colors"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -428,7 +428,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
                       type="number"
                       value={editForm.fats}
                       onChange={(e) => setEditForm({ ...editForm, fats: e.target.value })}
-                      className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#e4fcaf] transition-colors"
+                      className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#9ae62e] transition-colors"
                     />
                   </div>
                   <div>
@@ -437,7 +437,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
                       type="number"
                       value={editForm.carbs}
                       onChange={(e) => setEditForm({ ...editForm, carbs: e.target.value })}
-                      className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#e4fcaf] transition-colors"
+                      className="w-full bg-black border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#9ae62e] transition-colors"
                     />
                   </div>
                 </div>
@@ -445,7 +445,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
 
               <button 
                 onClick={handleSaveMacros}
-                className="w-full mt-6 bg-[#e4fcaf] text-black font-black uppercase tracking-widest py-3 text-[10px] rounded-xl flex items-center justify-center gap-2 hover:brightness-105 transition-colors shadow-sm"
+                className="w-full mt-6 bg-[#9ae62e] text-black font-black uppercase tracking-widest py-3 text-[10px] rounded-xl flex items-center justify-center gap-2 hover:brightness-105 transition-colors shadow-sm"
               >
                 <Save size={14} />
                 Save Changes
@@ -668,7 +668,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
             <div className="mb-6 flex gap-2 overflow-x-auto pb-2 custom-scrollbar">
               <button 
                 onClick={() => setSelectedMealType("")}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors ${selectedMealType === "" ? "bg-[#e4fcaf] text-black shadow-sm" : "bg-neutral-900 border border-neutral-800 text-neutral-500 hover:text-white"}`}
+                className={`flex-shrink-0 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors ${selectedMealType === "" ? "bg-[#9ae62e] text-black shadow-sm" : "bg-neutral-900 border border-neutral-800 text-neutral-500 hover:text-white"}`}
               >
                 Any Time
               </button>
@@ -676,7 +676,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
                 <button 
                   key={meal}
                   onClick={() => setSelectedMealType(meal)}
-                  className={`flex-shrink-0 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors ${selectedMealType === meal ? "bg-[#e4fcaf] text-black shadow-sm" : "bg-neutral-900 border border-neutral-800 text-neutral-500 hover:text-white"}`}
+                  className={`flex-shrink-0 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors ${selectedMealType === meal ? "bg-[#9ae62e] text-black shadow-sm" : "bg-neutral-900 border border-neutral-800 text-neutral-500 hover:text-white"}`}
                 >
                   {meal}
                 </button>
@@ -780,7 +780,7 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
               </div>
               <button 
                 onClick={handleQuickAdd}
-                className={`w-full px-6 py-4 rounded-[16px] font-black uppercase tracking-[0.2em] transition-all text-sm ${parseInt(qaCals) > 0 ? "bg-[#e4fcaf] text-black shadow-sm hover:brightness-105 hover:scale-[1.02] active:scale-95" : "bg-[rgba(255,255,255,0.05)] text-neutral-600 border border-white/5"}`}
+                className={`w-full px-6 py-4 rounded-[16px] font-black uppercase tracking-[0.2em] transition-all text-sm ${parseInt(qaCals) > 0 ? "bg-[#9ae62e] text-black shadow-sm hover:brightness-105 hover:scale-[1.02] active:scale-95" : "bg-[rgba(255,255,255,0.05)] text-neutral-600 border border-white/5"}`}
               >
                 Log Food
               </button>
