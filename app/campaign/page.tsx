@@ -901,7 +901,14 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       </span>
 
                       <div className="my-auto flex flex-col items-center gap-1">
-                        <ProtoIcon size={22} className="text-white/90 mb-0.5" />
+                        <ProtoIcon
+                          size={22}
+                          className={`mb-0.5 ${
+                            activeProto.id === "cardio"
+                              ? "text-[#E11D48] drop-shadow-[0_0_10px_rgba(225,29,72,0.45)]"
+                              : "text-white/90"
+                          }`}
+                        />
                         <div className="text-xs font-medium text-white/80">
                           {activeProto.subtitle}
                         </div>
