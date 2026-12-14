@@ -776,11 +776,12 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-[#d4bc84]/20 p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        background: "linear-gradient(180deg, #171717 0%, #0c0c0c 100%)",
+                        background:
+                          "radial-gradient(ellipse 68% 62% at 50% 50%, #090909 46%, rgba(164, 138, 86, 0.24) 84%, rgba(212, 188, 132, 0.44) 100%)",
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 0 38px rgba(204, 178, 120, 0.28), inset 0 1px 0 rgba(232, 214, 172, 0.24), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Top Row */}
