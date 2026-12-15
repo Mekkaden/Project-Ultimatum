@@ -234,16 +234,16 @@ export default function TrainingInsightsPage() {
           </h1>
         </header>
 
-        {/* Tabs - Stiff Cyberpunk style */}
-        <div className="flex w-full border-b border-neutral-800 mb-8 overflow-x-auto no-scrollbar custom-scrollbar pb-1">
+        {/* Tabs */}
+        <div className="flex items-center gap-1.5 w-full bg-white/[0.04] rounded-full p-1.5 mb-7 overflow-x-auto no-scrollbar">
           {(["volume", "sets", "recovery", "insights", "photos", "records", "goals"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-none px-5 py-3 text-[10px] font-black uppercase tracking-[0.2em] transition-colors ${
-                activeTab === tab 
-                  ? "text-white border-b-2 border-blue-500 bg-neutral-900/30" 
-                  : "text-neutral-500 hover:text-neutral-300 hover:bg-neutral-900/10 border-b-2 border-transparent"
+              className={`flex-none px-4 py-2 rounded-full text-xs font-medium tracking-tight transition-all ${
+                activeTab === tab
+                  ? "bg-white text-black shadow-sm"
+                  : "text-white/50 hover:text-white/85"
               }`}
             >
               {tab.replace("volume", "Heatmap").replace("sets", "Trends").replace("recovery", "Recovery").replace("insights", "Intel").replace("photos", "Photos").replace("records", "Records").replace("goals", "Goals")}
@@ -263,11 +263,18 @@ export default function TrainingInsightsPage() {
               
               {activeTab === "volume" && (
                 <div>
-                  <div className="mb-8 text-center px-4">
-                    <h2 className="text-lg font-bold mb-2">Weekly Volume Heatmap</h2>
-                    <p className="text-xs text-white/40 font-mono tracking-wide leading-relaxed">
-                      Working sets per muscle over the last 7 days, coloured against each muscle&apos;s own effective range. Blue is below the minimum, green is inside it, red is past the recoverable maximum.
-                    </p>
+                  <div className="mb-5 px-1 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-medium text-teal-300/75 tracking-wide mb-1">
+                        7-Day Muscle Load
+                      </p>
+                      <h2 className="text-xl font-semibold tracking-tight text-white">
+                        Weekly Volume
+                      </h2>
+                    </div>
+                    <span className="text-[11px] text-white/40 pb-0.5">
+                      Effective range
+                    </span>
                   </div>
                   <BodyHeatmap volumeData={volumeData} />
                 </div>
