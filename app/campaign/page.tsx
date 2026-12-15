@@ -776,17 +776,17 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
                         background: [
-                          "radial-gradient(68% 52% at 24% 18%, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.85) 45%, transparent 78%)",
-                          "radial-gradient(58% 68% at 96% 24%, rgba(125, 211, 252, 0.68) 0%, rgba(56, 189, 248, 0.34) 44%, transparent 78%)",
-                          "radial-gradient(85% 65% at 10% 62%, rgba(56, 189, 248, 0.72) 0%, rgba(14, 165, 233, 0.32) 48%, transparent 80%)",
-                          "radial-gradient(115% 72% at 52% 98%, rgba(224, 242, 254, 0.96) 0%, rgba(186, 230, 253, 0.88) 38%, rgba(125, 211, 252, 0.65) 68%, rgba(14, 165, 233, 0.25) 88%, transparent 100%)",
+                          "radial-gradient(78% 60% at 24% 18%, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.78) 38%, rgba(4, 6, 10, 0.25) 68%, transparent 100%)",
+                          "radial-gradient(65% 74% at 96% 24%, rgba(125, 211, 252, 0.65) 0%, rgba(56, 189, 248, 0.3) 48%, transparent 85%)",
+                          "radial-gradient(90% 70% at 10% 62%, rgba(56, 189, 248, 0.68) 0%, rgba(14, 165, 233, 0.28) 52%, transparent 88%)",
+                          "radial-gradient(120% 76% at 52% 98%, rgba(224, 242, 254, 0.95) 0%, rgba(186, 230, 253, 0.86) 38%, rgba(125, 211, 252, 0.6) 70%, rgba(14, 165, 233, 0.22) 90%, transparent 100%)",
                           "#060911",
                         ].join(", "),
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 50px rgba(125, 211, 252, 0.24), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 1px 1px rgba(255, 255, 255, 0.16), inset 0 0 22px rgba(224, 242, 254, 0.14), 0 18px 50px rgba(125, 211, 252, 0.26), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Subtle Aura Micro-Grain */}
@@ -820,7 +820,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                               e.stopPropagation();
                               handleSkipToday();
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/75 hover:text-white hover:bg-white/20 transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/12 text-[11px] font-medium text-white/80 hover:text-white hover:bg-white/20 transition-colors"
                           >
                             <span>Skip</span>
                             <SkipForward size={11} />
