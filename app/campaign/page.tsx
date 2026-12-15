@@ -916,13 +916,39 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         }
                       }}
                       onClick={() => setRoutineMode(activeProto.id)}
-                      className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all select-none"
+                      className="relative overflow-hidden rounded-[3rem] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer active:scale-[0.98] transition-all select-none"
                       style={{
-                        background: "linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        background:
+                          activeProto.id === "cardio"
+                            ? [
+                                "radial-gradient(85% 65% at 24% 18%, rgba(8, 8, 10, 0.98) 0%, rgba(8, 8, 10, 0.72) 45%, transparent 100%)",
+                                "radial-gradient(120% 78% at 52% 102%, rgba(251, 113, 133, 0.42) 0%, rgba(225, 29, 72, 0.28) 42%, rgba(159, 18, 57, 0.12) 72%, transparent 100%)",
+                                "radial-gradient(65% 75% at 96% 28%, rgba(244, 63, 94, 0.22) 0%, transparent 80%)",
+                                "#09090b",
+                              ].join(", ")
+                            : activeProto.id === "daily"
+                            ? [
+                                "radial-gradient(85% 65% at 24% 18%, rgba(8, 10, 10, 0.98) 0%, rgba(8, 10, 10, 0.72) 45%, transparent 100%)",
+                                "radial-gradient(120% 78% at 52% 102%, rgba(167, 243, 208, 0.34) 0%, rgba(52, 211, 153, 0.22) 44%, transparent 85%)",
+                                "#090b0a",
+                              ].join(", ")
+                            : [
+                                "radial-gradient(85% 65% at 24% 18%, rgba(8, 9, 12, 0.98) 0%, rgba(8, 9, 12, 0.72) 45%, transparent 100%)",
+                                "radial-gradient(120% 78% at 52% 102%, rgba(196, 181, 253, 0.36) 0%, rgba(139, 92, 246, 0.22) 44%, transparent 85%)",
+                                "#09090c",
+                              ].join(", "),
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
+                          activeProto.id === "cardio"
+                            ? "inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 0 18px rgba(251, 113, 133, 0.1), 0 14px 36px rgba(225, 29, 72, 0.14), 0 20px 44px rgba(0, 0, 0, 0.8)"
+                            : "inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 0 18px rgba(255, 255, 255, 0.06), 0 20px 44px rgba(0, 0, 0, 0.8)",
                       }}
                     >
+                      <svg
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045] mix-blend-overlay"
+                      >
+                        <rect width="100%" height="100%" filter="url(#split-aura-grain)" />
+                      </svg>
                       <span className="text-xs font-medium text-white/80">
                         {activeProto.title}
                       </span>
@@ -963,14 +989,24 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                     <button
                       type="button"
                       onClick={() => setShowCalendar(true)}
-                      className="relative overflow-hidden rounded-[3rem] border border-white/[0.07] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer hover:border-white/15 active:scale-[0.98] transition-all"
+                      className="relative overflow-hidden rounded-[3rem] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer active:scale-[0.98] transition-all"
                       style={{
-                        background:
-                          "radial-gradient(circle at 50% 52%, rgba(234, 228, 211, 0.045) 0%, transparent 65%), linear-gradient(180deg, #161616 0%, #0b0b0b 100%)",
+                        background: [
+                          "radial-gradient(85% 65% at 24% 18%, rgba(8, 8, 9, 0.98) 0%, rgba(8, 8, 9, 0.72) 45%, transparent 100%)",
+                          "radial-gradient(65% 75% at 96% 28%, rgba(234, 228, 211, 0.16) 0%, transparent 80%)",
+                          "radial-gradient(120% 78% at 52% 102%, rgba(242, 236, 225, 0.36) 0%, rgba(234, 228, 211, 0.2) 44%, rgba(214, 205, 184, 0.08) 74%, transparent 100%)",
+                          "#09090a",
+                        ].join(", "),
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.75)",
+                          "inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 0 18px rgba(234, 228, 211, 0.09), 0 14px 36px rgba(234, 228, 211, 0.08), 0 20px 44px rgba(0, 0, 0, 0.8)",
                       }}
                     >
+                      <svg
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045] mix-blend-overlay"
+                      >
+                        <rect width="100%" height="100%" filter="url(#split-aura-grain)" />
+                      </svg>
                       <span className="text-xs font-medium text-white/80">
                         Calendar
                       </span>
