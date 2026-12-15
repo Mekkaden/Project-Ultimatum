@@ -19,6 +19,7 @@ import CardioTracker from "../../components/CardioTracker";
 import HabitTracker from "../../components/HabitTracker";
 import { WorkoutCalendar } from "../../components/WorkoutCalendar";
 import {
+  clearCampaignProgress,
   isDayComplete,
   isDayRecorded,
   migrateLegacyDayRecords,
@@ -450,6 +451,7 @@ export default function CampaignPage() {
 
 
   const handleResetWeek = () => {
+    clearCampaignProgress(displayCampaign);
     if (routineMode === "flexibility") {
       setFlexDayIndex(0);
       writeCampaignDay("flexibility", 0);
@@ -458,6 +460,7 @@ export default function CampaignPage() {
       writeCampaignDay("resistance", 0);
     }
     setDeckIndex(0);
+    setDayTick((t) => t + 1);
   };
 
   const handleSkipToday = () => {
@@ -484,10 +487,13 @@ export default function CampaignPage() {
     } catch {
       // localStorage unavailable — the in-memory campaign below still applies.
     }
+    clearCampaignProgress(deployedCampaign);
     setCampaign(deployedCampaign);
     setIsBuilderMode(false);
     setCurrentDayIndex(0);
     writeCampaignDay("resistance", 0);
+    setDeckIndex(0);
+    setDayTick((t) => t + 1);
   };
 
   // Only block render for custom split DB fetches — auth loading is handled gracefully
@@ -525,7 +531,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
   }
 
   return (
-    <main className={`relative min-h-screen w-full bg-black text-white py-20 px-4 md:px-8 overflow-x-hidden ${montserrat.className}`}>
+    <main className={`relative min-h-screen w-full bg-black text-white pt-6 pb-28 md:py-16 px-4 md:px-8 overflow-x-hidden ${montserrat.className}`}>
       
       {/* Cinematic Background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -576,7 +582,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
         )}
 
         {/* Top Navigation / Action Bar — the builder has its own header. */}
-        <div className={`w-full justify-between items-center gap-4 mb-4 relative ${isBuilderMode ? "hidden" : "flex"}`}>
+        <div className={`w-full justify-between items-center gap-4 mb-1 relative ${isBuilderMode ? "hidden" : "flex"}`}>
           <div className="flex-1 flex items-center">
             {routineMode !== "resistance" && (
               <button
@@ -776,7 +782,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       initial={{ opacity: 0.9, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.18 }}
-                      className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] p-7 select-none cursor-grab active:cursor-grabbing"
+                      className="relative w-full min-h-[296px] flex flex-col justify-between overflow-hidden rounded-[3rem] p-6 select-none cursor-grab active:cursor-grabbing"
                       style={{
                         background: [
                           "radial-gradient(78% 60% at 24% 18%, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.78) 38%, rgba(4, 6, 10, 0.25) 68%, transparent 100%)",
@@ -902,7 +908,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                   )}
 
                   {/* BOTTOM TWO SQUIRCLE CARDS */}
-                  <div className="grid grid-cols-2 gap-3 w-full mt-4">
+                  <div className="grid grid-cols-2 gap-3 w-full mt-3">
                     {/* Bottom-Left: Swipeable Protocol Squircle (Cardio -> Daily -> Flexibility) */}
                     <motion.div
                       drag="x"
@@ -916,7 +922,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                         }
                       }}
                       onClick={() => setRoutineMode(activeProto.id)}
-                      className="relative overflow-hidden rounded-[3rem] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer active:scale-[0.98] transition-all select-none"
+                      className="relative overflow-hidden rounded-[2.6rem] p-4 flex flex-col items-center justify-between text-center min-h-[158px] cursor-pointer active:scale-[0.98] transition-all select-none"
                       style={{
                         background:
                           activeProto.id === "cardio"
@@ -989,7 +995,7 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                     <button
                       type="button"
                       onClick={() => setShowCalendar(true)}
-                      className="relative overflow-hidden rounded-[3rem] p-5 flex flex-col items-center justify-between text-center min-h-[176px] cursor-pointer active:scale-[0.98] transition-all"
+                      className="relative overflow-hidden rounded-[2.6rem] p-4 flex flex-col items-center justify-between text-center min-h-[158px] cursor-pointer active:scale-[0.98] transition-all"
                       style={{
                         background: [
                           "radial-gradient(85% 65% at 24% 18%, rgba(8, 8, 9, 0.98) 0%, rgba(8, 8, 9, 0.72) 45%, transparent 100%)",

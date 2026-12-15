@@ -665,9 +665,13 @@ function TrackPageContent() {
                       <div className="mt-10 mb-8 flex justify-center">
                         <button
                           onClick={completeMission}
-                          className="py-3.5 px-8 bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 font-black uppercase tracking-[0.15em] text-[10px] md:text-xs rounded-2xl transition-all flex items-center justify-center gap-2"
+                          className="py-4 px-9 text-white font-black uppercase tracking-[0.16em] text-xs rounded-full transition-all flex items-center justify-center gap-2.5 active:scale-[0.98]"
+                          style={{
+                            background: "linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #38bdf8 100%)",
+                            boxShadow: "0 10px 28px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25)",
+                          }}
                         >
-                          <CheckCircle2 size={14} className="inherit" />
+                          <CheckCircle2 size={16} />
                           Mark Day Complete
                         </button>
                       </div>
