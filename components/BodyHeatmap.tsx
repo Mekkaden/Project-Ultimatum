@@ -115,44 +115,6 @@ export default function BodyHeatmap({ volumeData }: BodyHeatmapProps) {
         </button>
       </div>
 
-      {/* Zone legend, matching the colours actually used on the body */}
-      <div className="w-full flex items-center justify-center gap-5 sm:gap-6 mb-6 z-10">
-        {(["under", "optimal", "over"] as VolumeZone[]).map((zone) => {
-          const config = {
-            under: {
-              label: "Below MEV",
-              gradient: "radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6 60%, #1d4ed8 100%)",
-              shadow: "0 1px 3px rgba(0,0,0,0.5), 0 0 6px rgba(59,130,246,0.35)",
-            },
-            optimal: {
-              label: "Effective",
-              gradient: "radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 60%, #047857 100%)",
-              shadow: "0 1px 3px rgba(0,0,0,0.5), 0 0 6px rgba(16,185,129,0.35)",
-            },
-            over: {
-              label: "Above MRV",
-              gradient: "radial-gradient(circle at 35% 35%, #fda4af, #f43f5e 60%, #be123c 100%)",
-              shadow: "0 1px 3px rgba(0,0,0,0.5), 0 0 6px rgba(244,63,94,0.35)",
-            },
-          }[zone];
-
-          return (
-            <div key={zone} className="flex items-center gap-2 whitespace-nowrap">
-              <span
-                className="w-2.5 h-2.5 rounded-full shrink-0"
-                style={{
-                  background: config.gradient,
-                  boxShadow: config.shadow,
-                }}
-              />
-              <span className="text-xs font-medium text-neutral-300 tracking-normal">
-                {config.label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
       <div className="relative w-[300px] h-[450px] flex items-center justify-center">
         <div className="absolute inset-0 bg-white/5 blur-[80px] rounded-full pointer-events-none" />
 

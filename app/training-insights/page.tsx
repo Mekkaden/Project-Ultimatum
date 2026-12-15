@@ -288,8 +288,34 @@ export default function TrainingInsightsPage() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.16 }}
-                          className="mt-3 max-w-md rounded-2xl bg-[#141414] border border-white/10 px-4 py-3 text-center shadow-lg"
+                          className="mt-3 max-w-md rounded-2xl bg-[#141414] border border-white/10 px-4 py-3.5 text-center shadow-lg space-y-3"
                         >
+                          <div className="flex flex-wrap items-center justify-center gap-4">
+                            {[
+                              {
+                                label: "Below MEV",
+                                gradient: "radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6 60%, #1d4ed8 100%)",
+                              },
+                              {
+                                label: "Effective",
+                                gradient: "radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 60%, #047857 100%)",
+                              },
+                              {
+                                label: "Above MRV",
+                                gradient: "radial-gradient(circle at 35% 35%, #fda4af, #f43f5e 60%, #be123c 100%)",
+                              },
+                            ].map((item) => (
+                              <div key={item.label} className="flex items-center gap-1.5 whitespace-nowrap">
+                                <span
+                                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                                  style={{ background: item.gradient }}
+                                />
+                                <span className="text-[11px] font-medium text-neutral-300">
+                                  {item.label}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                           <p className="text-xs text-white/65 leading-relaxed">
                             Working sets per muscle over the last 7 days, coloured against each muscle&apos;s own effective range. Blue is below the minimum, green is inside it, red is past the recoverable maximum.
                           </p>
