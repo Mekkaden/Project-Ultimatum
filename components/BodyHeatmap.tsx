@@ -84,7 +84,17 @@ export default function BodyHeatmap({ volumeData }: BodyHeatmapProps) {
   const hasData = summary.some((m) => m.sets > 0);
 
   return (
-    <div className="flex flex-col items-center bg-[#121212] border border-neutral-800/60 rounded-[32px] p-8 relative overflow-hidden shadow-2xl">
+    <div
+      className="flex flex-col items-center rounded-[2.75rem] p-8 relative overflow-hidden"
+      style={{
+        background: [
+          "radial-gradient(95% 32% at 50% 102%, rgba(254, 240, 138, 0.65) 0%, rgba(245, 158, 11, 0.48) 24%, rgba(234, 88, 12, 0.28) 50%, rgba(154, 52, 18, 0.1) 74%, transparent 100%)",
+          "#060608",
+        ].join(", "),
+        boxShadow:
+          "inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 18px 46px rgba(245, 158, 11, 0.16), 0 28px 60px rgba(0, 0, 0, 0.88)",
+      }}
+    >
 
       <div className="flex space-x-2 bg-black/50 p-1.5 rounded-full mb-6 z-10 border border-white/10 shadow-[inset_0_0_20px_rgba(0,0,0,0.8)] backdrop-blur-md">
         <button
