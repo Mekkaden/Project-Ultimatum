@@ -779,14 +779,14 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
                         background: [
-                          "radial-gradient(70% 58% at 26% 24%, rgba(7, 9, 13, 0.94) 0%, transparent 74%)",
-                          "radial-gradient(62% 72% at 104% 42%, rgba(186, 230, 253, 0.22) 0%, rgba(125, 211, 252, 0.08) 46%, transparent 76%)",
-                          "radial-gradient(95% 68% at 52% 110%, rgba(125, 211, 252, 0.26) 0%, rgba(147, 197, 253, 0.12) 44%, transparent 76%)",
-                          "radial-gradient(55% 58% at -4% 88%, rgba(96, 165, 250, 0.18) 0%, transparent 68%)",
-                          "#0b0d11",
+                          "radial-gradient(68% 52% at 24% 18%, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.85) 45%, transparent 78%)",
+                          "radial-gradient(58% 68% at 96% 24%, rgba(125, 211, 252, 0.68) 0%, rgba(56, 189, 248, 0.34) 44%, transparent 78%)",
+                          "radial-gradient(85% 65% at 10% 62%, rgba(56, 189, 248, 0.72) 0%, rgba(14, 165, 233, 0.32) 48%, transparent 80%)",
+                          "radial-gradient(115% 72% at 52% 98%, rgba(224, 242, 254, 0.96) 0%, rgba(186, 230, 253, 0.88) 38%, rgba(125, 211, 252, 0.65) 68%, rgba(14, 165, 233, 0.25) 88%, transparent 100%)",
+                          "#060911",
                         ].join(", "),
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 24px rgba(186, 230, 253, 0.06), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 50px rgba(125, 211, 252, 0.24), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Subtle Aura Micro-Grain */}
@@ -842,23 +842,29 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       </div>
 
                       {/* Center Title */}
-                      <div className="my-auto py-4">
-                        <h2 className="text-[30px] leading-[1.12] font-normal tracking-[-0.03em] text-white">
+                      <div className="relative z-10 my-auto py-4">
+                        <h2
+                          className="text-[30px] leading-[1.12] font-normal tracking-[-0.03em] text-white"
+                          style={{ textShadow: "0 2px 16px rgba(6, 12, 24, 0.45)" }}
+                        >
                           {activeDay.title === activeDay.title.toUpperCase()
                             ? activeDay.title.replace(/\b\w+/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase())
                             : activeDay.title}
                         </h2>
-                        <p className="text-xs font-normal tracking-[-0.01em] text-white/65 mt-2">
+                        <p
+                          className="text-xs font-normal tracking-[-0.01em] text-white/85 mt-2"
+                          style={{ textShadow: "0 1px 10px rgba(6, 12, 24, 0.4)" }}
+                        >
                           {activeDay.isRestDay ? "CNS Recovery · Active Rest" : `${workingSets} working sets`}
                         </p>
                       </div>
 
                       {/* Centered CTA Pill */}
-                      <div className="flex justify-center pt-2">
+                      <div className="relative z-10 flex justify-center pt-2">
                         <button
                           type="button"
                           onClick={() => openDay(safeIdx)}
-                          className="px-7 py-3 rounded-full bg-white text-black text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(0,0,0,0.6)] hover:bg-neutral-200 active:scale-[0.98] transition-all"
+                          className="px-7 py-3 rounded-full bg-white text-black text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(15,23,42,0.32)] hover:bg-neutral-100 active:scale-[0.98] transition-all"
                           suppressHydrationWarning
                         >
                           <Play size={14} fill="currentColor" />
