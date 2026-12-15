@@ -88,11 +88,11 @@ export default function BodyHeatmap({ volumeData }: BodyHeatmapProps) {
       className="flex flex-col items-center rounded-[2.75rem] p-8 relative overflow-hidden"
       style={{
         background: [
-          "radial-gradient(95% 32% at 50% 102%, rgba(254, 240, 138, 0.65) 0%, rgba(245, 158, 11, 0.48) 24%, rgba(234, 88, 12, 0.28) 50%, rgba(154, 52, 18, 0.1) 74%, transparent 100%)",
-          "#060608",
+          "radial-gradient(95% 32% at 50% 102%, rgba(224, 242, 254, 0.68) 0%, rgba(125, 211, 252, 0.48) 24%, rgba(56, 189, 248, 0.28) 50%, rgba(14, 165, 233, 0.1) 74%, transparent 100%)",
+          "#06070a",
         ].join(", "),
         boxShadow:
-          "inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 18px 46px rgba(245, 158, 11, 0.16), 0 28px 60px rgba(0, 0, 0, 0.88)",
+          "inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 18px 46px rgba(125, 211, 252, 0.18), 0 28px 60px rgba(0, 0, 0, 0.88)",
       }}
     >
 
