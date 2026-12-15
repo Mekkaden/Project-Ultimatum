@@ -778,11 +778,32 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       transition={{ duration: 0.18 }}
                       className="relative w-full min-h-[330px] flex flex-col justify-between overflow-hidden rounded-[3rem] border border-white/[0.07] p-7 select-none cursor-grab active:cursor-grabbing"
                       style={{
-                        background: "linear-gradient(180deg, #171717 0%, #0c0c0c 100%)",
+                        background: [
+                          "radial-gradient(70% 58% at 26% 24%, rgba(7, 9, 13, 0.94) 0%, transparent 74%)",
+                          "radial-gradient(62% 72% at 104% 42%, rgba(186, 230, 253, 0.22) 0%, rgba(125, 211, 252, 0.08) 46%, transparent 76%)",
+                          "radial-gradient(95% 68% at 52% 110%, rgba(125, 211, 252, 0.26) 0%, rgba(147, 197, 253, 0.12) 44%, transparent 76%)",
+                          "radial-gradient(55% 58% at -4% 88%, rgba(96, 165, 250, 0.18) 0%, transparent 68%)",
+                          "#0b0d11",
+                        ].join(", "),
                         boxShadow:
-                          "inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 24px rgba(186, 230, 253, 0.06), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
+                      {/* Subtle Aura Micro-Grain */}
+                      <svg
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045] mix-blend-overlay"
+                      >
+                        <filter id="split-aura-grain">
+                          <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency="0.85"
+                            numOctaves="3"
+                            stitchTiles="stitch"
+                          />
+                        </filter>
+                        <rect width="100%" height="100%" filter="url(#split-aura-grain)" />
+                      </svg>
                       {/* Top Row */}
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-medium text-white/75">
