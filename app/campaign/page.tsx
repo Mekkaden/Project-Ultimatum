@@ -933,9 +933,9 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                                 "#090b0a",
                               ].join(", ")
                             : [
-                                "radial-gradient(85% 65% at 24% 18%, rgba(8, 10, 11, 0.98) 0%, rgba(8, 10, 11, 0.72) 45%, transparent 100%)",
-                                "radial-gradient(120% 78% at 52% 102%, rgba(153, 246, 228, 0.36) 0%, rgba(45, 212, 191, 0.22) 44%, transparent 85%)",
-                                "#090b0b",
+                                "radial-gradient(85% 65% at 24% 18%, rgba(10, 9, 7, 0.98) 0%, rgba(10, 9, 7, 0.72) 45%, transparent 100%)",
+                                "radial-gradient(120% 78% at 52% 102%, rgba(253, 224, 71, 0.32) 0%, rgba(245, 158, 11, 0.24) 44%, rgba(180, 83, 9, 0.1) 74%, transparent 100%)",
+                                "#0b0a08",
                               ].join(", "),
                         boxShadow:
                           activeProto.id === "cardio"
