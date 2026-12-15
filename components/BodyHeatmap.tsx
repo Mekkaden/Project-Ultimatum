@@ -84,98 +84,70 @@ export default function BodyHeatmap({ volumeData }: BodyHeatmapProps) {
   const hasData = summary.some((m) => m.sets > 0);
 
   return (
-    <div
-      className="flex flex-col items-center rounded-[32px] p-6 relative overflow-hidden"
-      style={{
-        background: [
-          "radial-gradient(85% 60% at 50% 42%, rgba(20, 184, 166, 0.14) 0%, rgba(13, 148, 136, 0.05) 48%, transparent 78%)",
-          "radial-gradient(115% 70% at 50% 106%, rgba(45, 212, 191, 0.18) 0%, rgba(15, 118, 110, 0.07) 44%, transparent 78%)",
-          "radial-gradient(70% 55% at 20% 15%, rgba(6, 10, 12, 0.96) 0%, transparent 75%)",
-          "#070a0c",
-        ].join(", "),
-        boxShadow:
-          "inset 0 1px 1px rgba(255, 255, 255, 0.1), inset 0 0 24px rgba(45, 212, 191, 0.05), 0 24px 54px rgba(0, 0, 0, 0.85)",
-      }}
-    >
-      {/* Subtle Micro-Grain */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.035] mix-blend-overlay"
-      >
-        <filter id="heatmap-aura-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#heatmap-aura-grain)" />
-      </svg>
+    <div className="flex flex-col items-center bg-[#121212] border border-neutral-800/60 rounded-[32px] p-8 relative overflow-hidden shadow-2xl">
 
-      {/* Top Controls & Legend */}
-      <div className="w-full flex flex-col items-center gap-4 mb-5 z-10">
-        <div className="inline-flex bg-white/[0.06] p-1 rounded-full">
-          <button
-            onClick={() => setView("front")}
-            className={`px-5 py-1.5 rounded-full text-xs font-medium transition-all ${
-              view === "front" ? "bg-white text-[#070a0c] shadow-sm" : "text-white/50 hover:text-white"
-            }`}
-          >
-            Front
-          </button>
-          <button
-            onClick={() => setView("back")}
-            className={`px-5 py-1.5 rounded-full text-xs font-medium transition-all ${
-              view === "back" ? "bg-white text-[#070a0c] shadow-sm" : "text-white/50 hover:text-white"
-            }`}
-          >
-            Back
-          </button>
-        </div>
-
-        {/* Zone legend, matching the colours actually used on the body */}
-        <div className="inline-flex items-center justify-center gap-4 sm:gap-5 px-4 py-1.5 rounded-full bg-white/[0.04]">
-          {(["under", "optimal", "over"] as VolumeZone[]).map((zone) => {
-            const config = {
-              under: {
-                label: "Below MEV",
-                gradient: "radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6 60%, #1d4ed8 100%)",
-                shadow: "0 0 8px rgba(59,130,246,0.4)",
-              },
-              optimal: {
-                label: "Effective",
-                gradient: "radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 60%, #047857 100%)",
-                shadow: "0 0 8px rgba(16,185,129,0.4)",
-              },
-              over: {
-                label: "Above MRV",
-                gradient: "radial-gradient(circle at 35% 35%, #fda4af, #f43f5e 60%, #be123c 100%)",
-                shadow: "0 0 8px rgba(244,63,94,0.4)",
-              },
-            }[zone];
-
-            return (
-              <div key={zone} className="flex items-center gap-1.5 whitespace-nowrap">
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{
-                    background: config.gradient,
-                    boxShadow: config.shadow,
-                  }}
-                />
-                <span className="text-[11px] font-medium text-white/65 tracking-normal">
-                  {config.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+      <div className="flex space-x-2 bg-black/50 p-1.5 rounded-full mb-6 z-10 border border-white/10 shadow-[inset_0_0_20px_rgba(0,0,0,0.8)] backdrop-blur-md">
+        <button
+          onClick={() => setView("front")}
+          className={`px-6 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
+            view === "front" ? "bg-white text-black shadow-sm" : "text-white/50 hover:text-white"
+          }`}
+        >
+          Front
+        </button>
+        <button
+          onClick={() => setView("back")}
+          className={`px-6 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
+            view === "back" ? "bg-white text-black shadow-sm" : "text-white/50 hover:text-white"
+          }`}
+        >
+          Back
+        </button>
       </div>
 
-      <div className="relative w-[290px] h-[430px] flex items-center justify-center z-10">
-        <div
-          className="absolute inset-8 rounded-full pointer-events-none blur-[65px]"
-          style={{ background: "radial-gradient(circle, rgba(45, 212, 191, 0.16) 0%, transparent 72%)" }}
-        />
+      {/* Zone legend, matching the colours actually used on the body */}
+      <div className="w-full flex items-center justify-center gap-5 sm:gap-6 mb-6 z-10">
+        {(["under", "optimal", "over"] as VolumeZone[]).map((zone) => {
+          const config = {
+            under: {
+              label: "Below MEV",
+              gradient: "radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6 60%, #1d4ed8 100%)",
+              shadow: "0 1px 3px rgba(0,0,0,0.5), 0 0 6px rgba(59,130,246,0.35)",
+            },
+            optimal: {
+              label: "Effective",
+              gradient: "radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 60%, #047857 100%)",
+              shadow: "0 1px 3px rgba(0,0,0,0.5), 0 0 6px rgba(16,185,129,0.35)",
+            },
+            over: {
+              label: "Above MRV",
+              gradient: "radial-gradient(circle at 35% 35%, #fda4af, #f43f5e 60%, #be123c 100%)",
+              shadow: "0 1px 3px rgba(0,0,0,0.5), 0 0 6px rgba(244,63,94,0.35)",
+            },
+          }[zone];
+
+          return (
+            <div key={zone} className="flex items-center gap-2 whitespace-nowrap">
+              <span
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{
+                  background: config.gradient,
+                  boxShadow: config.shadow,
+                }}
+              />
+              <span className="text-xs font-medium text-neutral-300 tracking-normal">
+                {config.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="relative w-[300px] h-[450px] flex items-center justify-center">
+        <div className="absolute inset-0 bg-white/5 blur-[80px] rounded-full pointer-events-none" />
 
         {pinned && (
-          <div className="absolute -top-2 left-1/2 -translate-x-1/2 bg-[#0b1012]/90 backdrop-blur-md px-4 py-1.5 rounded-full text-white text-xs font-medium pointer-events-none z-20 border border-teal-400/20 shadow-[0_8px_24px_rgba(0,0,0,0.6)] whitespace-nowrap">
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-black/80 px-4 py-2 rounded-full text-white text-xs font-bold uppercase tracking-widest pointer-events-none z-20 border border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
             {pinned}
           </div>
         )}
@@ -215,17 +187,17 @@ export default function BodyHeatmap({ volumeData }: BodyHeatmapProps) {
       </div>
 
       {/* Per-muscle readout: sets vs the muscle's own target */}
-      <div className="w-full mt-6 z-10">
+      <div className="w-full mt-10 z-10">
         {hasData ? (
-          <div className="flex flex-col gap-2 bg-white/[0.03] rounded-2xl p-4">
+          <div className="flex flex-col gap-1.5">
             {summary.map(({ muscle, sets, zone, mev, mrv }) => (
               <div key={muscle} className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: ZONE_COLOR[zone] }} />
-                <span className="text-xs font-medium capitalize text-white/70 flex-1 truncate">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-white/50 flex-1 truncate">
                   {formatMuscle(muscle)}
                 </span>
-                <span className="text-xs font-semibold tabular-nums text-white">{sets}</span>
-                <div className="w-20 h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                <span className="text-[10px] font-black tabular-nums text-white/80">{sets}</span>
+                <div className="w-20 h-1 rounded-full bg-white/10 overflow-hidden">
                   <div
                     className="h-full rounded-full"
                     style={{
@@ -234,18 +206,16 @@ export default function BodyHeatmap({ volumeData }: BodyHeatmapProps) {
                     }}
                   />
                 </div>
-                <span className="text-[11px] font-medium text-white/35 w-12 text-right tabular-nums">
+                <span className="text-[9px] font-bold uppercase tracking-widest text-white/25 w-14 text-right tabular-nums">
                   {mev}-{mrv}
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <div className="flex justify-center">
-            <span className="px-4 py-1.5 rounded-full bg-white/[0.05] text-[11px] font-medium text-white/45">
-              No sets logged in the last 7 days
-            </span>
-          </div>
+          <p className="text-center text-[11px] font-medium text-neutral-500 py-3 tracking-wide">
+            No sets logged in the last 7 days
+          </p>
         )}
       </div>
     </div>
