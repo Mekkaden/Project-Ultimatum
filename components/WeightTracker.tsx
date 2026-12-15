@@ -267,8 +267,9 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                 inset: 0,
                 width: '100%',
                 height: '100%',
-                transform: 'rotate(115deg)',
-                filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.24))',
+                transform: 'rotate(-90deg)',
+                filter: todaysLog || newWeight ? 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.24))' : 'none',
+                transition: 'filter 0.3s ease',
               }}
             >
               <defs>
@@ -296,9 +297,11 @@ export default function WeightTracker({ isOfflineProp }: WeightTrackerProps) {
                 strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 78}
                 strokeDashoffset={
-                  todaysLog || newWeight
-                    ? 2 * Math.PI * 78 * 0.28
-                    : 2 * Math.PI * 78 * 0.42
+                  todaysLog
+                    ? 0
+                    : newWeight
+                      ? 2 * Math.PI * 78 * 0.45
+                      : 2 * Math.PI * 78
                 }
                 style={{ transition: 'stroke-dashoffset 0.5s ease' }}
               />
