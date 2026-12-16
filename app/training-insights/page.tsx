@@ -16,49 +16,55 @@ import { Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const RECOVERY_TONE: Record<MuscleRecovery["status"], {
-  card: string; label: string; value: string; title: string; text: string;
+  card: string; label: string; value: string; title: string; text: string; glow: string;
 }> = {
   "no-data": {
-    card: "bg-[#0E0E0E] border border-dashed border-white/10",
+    card: "bg-[#111111] border border-white/[0.05]",
     label: "text-white/25",
     value: "text-white/40",
-    title: "text-white/40",
+    title: "text-[#3F3F46]",
     text: "never trained",
+    glow: "#111111",
   },
   fresh: {
-    card: "bg-[#121212] border border-white/5",
-    label: "text-white/30",
-    value: "text-white/70",
+    card: "bg-[#111111] border border-white/[0.07]",
+    label: "text-white/35",
+    value: "text-sky-300",
     title: "text-white",
     text: "fresh",
+    glow: "radial-gradient(55% 65% at 92% 86%, rgba(56, 189, 248, 0.1) 0%, transparent 72%), #111111",
   },
   recovering: {
-    card: "bg-[#121212] border border-white/5",
-    label: "text-white/30",
-    value: "text-white/60",
+    card: "bg-[#111111] border border-white/[0.07]",
+    label: "text-amber-400/50",
+    value: "text-[#F59E0B]",
     title: "text-white",
     text: "recovering",
+    glow: "radial-gradient(55% 65% at 92% 86%, rgba(245, 158, 11, 0.1) 0%, transparent 72%), #111111",
   },
   ready: {
-    card: "bg-emerald-950/10 border border-emerald-900/25",
-    label: "text-emerald-500/50",
-    value: "text-emerald-400",
-    title: "text-emerald-50",
+    card: "bg-[#111111] border border-white/[0.07]",
+    label: "text-emerald-400/55",
+    value: "text-[#10B981]",
+    title: "text-white",
     text: "ready",
+    glow: "radial-gradient(55% 65% at 92% 86%, rgba(16, 185, 129, 0.1) 0%, transparent 72%), #111111",
   },
   stalled: {
-    card: "bg-white/5 border border-white/10",
+    card: "bg-[#111111] border border-white/[0.07]",
     label: "text-white/40",
     value: "text-white",
     title: "text-white",
     text: "stalled",
+    glow: "#111111",
   },
   "under-recovering": {
-    card: "bg-rose-950/10 border border-rose-900/30",
-    label: "text-rose-500/50",
-    value: "text-rose-500",
-    title: "text-rose-100",
+    card: "bg-[#111111] border border-white/[0.07]",
+    label: "text-rose-400/55",
+    value: "text-[#E11D48]",
+    title: "text-white",
     text: "under-recovering",
+    glow: "radial-gradient(55% 65% at 92% 86%, rgba(225, 29, 72, 0.1) 0%, transparent 72%), #111111",
   },
 };
 
@@ -374,6 +380,7 @@ export default function TrainingInsightsPage() {
                             key={muscle}
                             onClick={() => setExpandedRecoveryMuscle(isExpanded ? null : muscle)}
                             className={`w-full rounded-[32px] p-6 flex flex-col justify-between min-h-[140px] transition-all cursor-pointer select-none ${tone.card}`}
+                            style={{ background: tone.glow }}
                           >
                             <div className="grid grid-cols-3 gap-2 w-full">
                               <div className="flex flex-col">
@@ -415,17 +422,21 @@ export default function TrainingInsightsPage() {
                                   className={`mt-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wide transition-all active:scale-95 ${
                                     data.status === "under-recovering"
                                       ? isExpanded
-                                        ? "bg-rose-500 text-white shadow-[0_4px_14px_rgba(244,63,94,0.4)]"
-                                        : "bg-rose-500/20 text-rose-200 hover:bg-rose-500/30"
+                                        ? "bg-[#E11D48] text-white shadow-[0_4px_14px_rgba(225,29,72,0.4)]"
+                                        : "bg-[#E11D48]/20 text-rose-200 hover:bg-[#E11D48]/30"
                                       : data.status === "ready"
                                         ? isExpanded
-                                          ? "bg-emerald-400 text-black shadow-[0_4px_14px_rgba(52,211,153,0.38)]"
-                                          : "bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30"
-                                        : data.status === "no-data"
-                                          ? "bg-white/10 text-white/60 hover:bg-white/15"
-                                          : isExpanded
-                                            ? "bg-sky-400 text-black shadow-[0_4px_14px_rgba(56,189,248,0.38)]"
-                                            : "bg-sky-500/20 text-sky-200 hover:bg-sky-500/30"
+                                          ? "bg-[#10B981] text-black shadow-[0_4px_14px_rgba(16,185,129,0.38)]"
+                                          : "bg-[#10B981]/20 text-emerald-200 hover:bg-[#10B981]/30"
+                                        : data.status === "recovering"
+                                          ? isExpanded
+                                            ? "bg-[#F59E0B] text-black shadow-[0_4px_14px_rgba(245,158,11,0.38)]"
+                                            : "bg-[#F59E0B]/20 text-amber-200 hover:bg-[#F59E0B]/30"
+                                          : data.status === "no-data"
+                                            ? "bg-[#3F3F46]/40 text-white/55 hover:bg-[#3F3F46]/60"
+                                            : isExpanded
+                                              ? "bg-sky-400 text-black shadow-[0_4px_14px_rgba(56,189,248,0.38)]"
+                                              : "bg-sky-500/20 text-sky-200 hover:bg-sky-500/30"
                                   }`}
                                 >
                                   <span>{isExpanded ? "Hide Proof" : "Why?"}</span>

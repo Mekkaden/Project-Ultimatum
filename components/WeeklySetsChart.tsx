@@ -90,14 +90,20 @@ export default function WeeklySetsChart({
     <div className="w-full flex flex-col">
       {/* Brutalist Stats Header */}
       <div className="grid grid-cols-2 gap-2 mb-4">
-        <div className="bg-[#121212] border border-neutral-800 rounded-xl p-4 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-16 h-16 bg-white/5 blur-2xl rounded-full pointer-events-none" />
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2">
-            {current?.isCurrent ? "This Week" : "Latest Week"}
+        <div
+          className="border border-neutral-800 rounded-xl p-4 relative overflow-hidden"
+          style={{
+            background:
+              "radial-gradient(75% 75% at 100% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 65%), #121212",
+          }}
+        >
+          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] inline-block shrink-0" />
+            <span>{current?.isCurrent ? "This Week" : "Latest Week"}</span>
           </p>
-          <div className="flex items-end gap-1 text-white">
+          <div className="flex items-end gap-1 text-[#38BDF8]">
             <span className="text-3xl font-black leading-none">{current?.sets ?? 0}</span>
-            <span className="text-[10px] text-neutral-500 font-bold uppercase tracking-widest mb-1">
+            <span className="text-[10px] text-[#38BDF8]/60 font-bold uppercase tracking-widest mb-1">
               {isPartial ? `/ ${current.daysElapsed} days` : "sets"}
             </span>
           </div>
@@ -109,10 +115,13 @@ export default function WeeklySetsChart({
         </div>
 
         <div className="bg-[#121212] border border-neutral-800 rounded-xl p-4 relative overflow-hidden">
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2">Baseline</p>
-          <div className="flex items-end gap-1 text-neutral-300">
+          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A1A1AA] inline-block shrink-0" />
+            <span>Baseline</span>
+          </p>
+          <div className="flex items-end gap-1 text-[#A1A1AA]">
             <span className="text-2xl font-black leading-none">{hasBaseline ? baselineSets : "—"}</span>
-            <span className="text-[10px] text-neutral-600 font-bold uppercase tracking-widest mb-0.5">sets / wk</span>
+            <span className="text-[10px] text-[#A1A1AA]/55 font-bold uppercase tracking-widest mb-0.5">sets / wk</span>
           </div>
           <p className="text-[9px] font-bold uppercase tracking-widest text-neutral-600 mt-1">
             {hasBaseline ? `vs ${isUp ? "+" : ""}${projectedCurrent - baselineSets}` : "not enough history"}
@@ -120,18 +129,24 @@ export default function WeeklySetsChart({
         </div>
 
         <div className="bg-[#121212] border border-neutral-800 rounded-xl p-4">
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2">Peak Week</p>
+          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] inline-block shrink-0" />
+            <span>Peak Week</span>
+          </p>
           <div className="flex items-end gap-1 text-[#3B82F6]">
             <span className="text-2xl font-black leading-none">{peakWeek}</span>
-            <span className="text-[10px] text-[#3B82F6]/50 font-bold uppercase tracking-widest mb-0.5">max</span>
+            <span className="text-[10px] text-[#3B82F6]/55 font-bold uppercase tracking-widest mb-0.5">max</span>
           </div>
         </div>
 
         <div className="bg-[#121212] border border-neutral-800 rounded-xl p-4">
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2">Weekly Target</p>
-          <div className="flex items-end gap-1 text-neutral-300">
+          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-neutral-500 mb-2 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] inline-block shrink-0" />
+            <span>Weekly Target</span>
+          </p>
+          <div className="flex items-end gap-1 text-[#10B981]">
             <span className="text-2xl font-black leading-none">{targetSets ? `${targetSets}+` : "—"}</span>
-            <span className="text-[10px] text-neutral-600 font-bold uppercase tracking-widest mb-0.5">sets</span>
+            <span className="text-[10px] text-[#10B981]/55 font-bold uppercase tracking-widest mb-0.5">sets</span>
           </div>
         </div>
       </div>
@@ -145,7 +160,7 @@ export default function WeeklySetsChart({
             <AreaChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorSets" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3} />
+                  <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.18} />
                   <stop offset="95%" stopColor="#3B82F6" stopOpacity={0} />
                 </linearGradient>
               </defs>

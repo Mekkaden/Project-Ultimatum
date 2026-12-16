@@ -158,14 +158,18 @@ export default function SettingsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
             onClick={() => router.push("/arena")}
-            className="col-span-1 bg-[#121212] border border-neutral-800 rounded-[32px] p-5 flex flex-col justify-between aspect-[3/4] cursor-pointer hover:bg-[#1A1A1A] transition-colors relative overflow-hidden"
+            className="col-span-1 border border-neutral-800 rounded-[32px] p-5 flex flex-col justify-between aspect-[3/4] cursor-pointer transition-colors relative overflow-hidden"
+            style={{
+              background:
+                "radial-gradient(62% 62% at 92% 10%, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.08) 46%, transparent 76%), #121212",
+            }}
           >
             <div className="flex justify-between items-start">
               <h3 className="text-lg font-medium text-slate-100 leading-tight">
                 Enter<br/>Arena
               </h3>
-              <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center shadow-[0_0_15px_rgba(226,232,240,0.2)]">
-                <Swords size={16} className="text-[#020617]" />
+              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shadow-[0_0_16px_rgba(245,158,11,0.22)]">
+                <Swords size={16} className="text-[#F59E0B]" />
               </div>
             </div>
             
@@ -181,13 +185,17 @@ export default function SettingsPage() {
             </div>
           </motion.div>
 
-          {/* Right Card - Sleep Engine (Dark Slate Blue) */}
+          {/* Right Card - Sleep Engine (Midnight Indigo) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             onClick={() => router.push("/sleep")}
-            className="col-span-1 bg-[#121212] border border-neutral-800 rounded-[32px] p-5 flex flex-col justify-between aspect-[3/4] cursor-pointer hover:bg-[#1A1A1A] transition-all relative overflow-hidden group shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+            className="col-span-1 border border-neutral-800 rounded-[32px] p-5 flex flex-col justify-between aspect-[3/4] cursor-pointer transition-all relative overflow-hidden group shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+            style={{
+              background:
+                "radial-gradient(68% 68% at 92% 92%, rgba(99, 102, 241, 0.18) 0%, rgba(129, 140, 248, 0.08) 48%, transparent 78%), #121212",
+            }}
           >
             <div className="relative z-10">
               <h3 className="text-lg font-medium text-slate-100 leading-tight">
@@ -199,7 +207,7 @@ export default function SettingsPage() {
             {/* Night Sky Design */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[32px]">
               {/* Moon */}
-              <div className="absolute top-6 right-6 text-slate-100/10 group-hover:text-indigo-200/30 transition-colors duration-700 group-hover:scale-110">
+              <div className="absolute top-6 right-6 text-[#818CF8]/45 group-hover:text-[#818CF8]/75 transition-colors duration-700 group-hover:scale-110">
                 <Moon size={48} fill="currentColor" strokeWidth={0.5} />
               </div>
               
@@ -224,7 +232,12 @@ export default function SettingsPage() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="mb-4"
         >
-          <div className="w-full bg-[#121212] border border-neutral-800 rounded-[24px] p-2 flex items-center justify-between shadow-lg shadow-black/40">
+          <div
+            className="w-full border border-neutral-800 rounded-[24px] p-2 flex items-center justify-between shadow-lg shadow-black/40 relative overflow-hidden"
+            style={{
+              background: `linear-gradient(90deg, rgba(20, 184, 166, 0.12) 0%, rgba(20, 184, 166, 0.12) ${Math.min(100, Math.round((todaySteps / 10000) * 100))}%, transparent ${Math.min(100, Math.round((todaySteps / 10000) * 100))}%), #121212`,
+            }}
+          >
             <div className="flex flex-col pl-4">
               <span className="text-slate-200 font-medium text-base">Daily Steps</span>
               <span className="text-slate-500 text-[12px] font-medium flex gap-1 mt-0.5">
@@ -253,7 +266,7 @@ export default function SettingsPage() {
                 />
                 <button
                   type="submit"
-                  className="w-12 h-12 rounded-[20px] bg-slate-200 flex items-center justify-center hover:bg-slate-100 transition-colors shrink-0 shadow-[0_0_15px_rgba(226,232,240,0.1)]"
+                  className="w-12 h-12 rounded-[20px] bg-white flex items-center justify-center hover:bg-neutral-100 transition-colors shrink-0 shadow-[0_0_15px_rgba(255,255,255,0.12)]"
                 >
                   <PlusIcon size={20} className="text-[#020617]" />
                 </button>
@@ -269,7 +282,7 @@ export default function SettingsPage() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mb-8"
         >
-          <div className="w-full bg-[#121212] border border-neutral-800 rounded-[24px] p-4 flex items-center justify-between shadow-lg shadow-black/40">
+          <div className="w-full bg-[#111111] border border-neutral-800 rounded-[24px] p-4 flex items-center justify-between shadow-lg shadow-black/40">
             <div className="flex flex-col">
               <span className="text-slate-200 font-medium text-base flex items-center gap-2">
                 Daily Reminders
@@ -281,10 +294,10 @@ export default function SettingsPage() {
             
             <button
               onClick={handleToggleNotifications}
-              className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${notificationsEnabled ? 'bg-white' : 'bg-neutral-800'}`}
+              className={`w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300 ${notificationsEnabled ? 'bg-[#10B981]' : 'bg-neutral-800'}`}
             >
               <div 
-                className={`w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${notificationsEnabled ? 'translate-x-6 bg-black' : 'translate-x-0 bg-neutral-500'}`}
+                className={`w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ${notificationsEnabled ? 'translate-x-6 bg-white' : 'translate-x-0 bg-neutral-500'}`}
               />
             </button>
           </div>
