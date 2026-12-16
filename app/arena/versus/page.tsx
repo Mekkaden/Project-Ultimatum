@@ -107,7 +107,13 @@ export default function VersusPage() {
             Versus
           </h1>
           <button
-            onClick={() => router.push("/arena")}
+            onClick={() => {
+              if (typeof window !== "undefined" && window.history.length > 1) {
+                router.back();
+              } else {
+                router.replace("/arena");
+              }
+            }}
             className="w-12 h-12 shrink-0 flex items-center justify-center bg-[#1C1C1E] rounded-full border border-[#2C2C2E] text-neutral-400 hover:text-white hover:bg-[#2C2C2E] transition-colors"
           >
             <ChevronLeft size={20} />
