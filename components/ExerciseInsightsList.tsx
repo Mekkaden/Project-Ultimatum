@@ -63,47 +63,46 @@ export default function ExerciseInsightsList({ insights }: ExerciseInsightsListP
 
       <div className="flex flex-col">
         {insights.map((insight, idx) => (
-          <div key={idx} className="flex flex-col py-6 border-b border-neutral-800 gap-3">
+          <div key={idx} className="flex flex-col py-6 border-b border-white/[0.06] gap-3">
             
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <span className="font-black text-lg text-white uppercase tracking-wider">{insight.exerciseName}</span>
+              <span className="font-bold text-lg text-white tracking-tight">{insight.exerciseName}</span>
               
               <div className="flex flex-wrap items-center gap-2">
                 {/* Progression Stat */}
                 {insight.progression && (
-                  <span className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 border rounded-md ${
+                  <span className={`inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full ${
                     insight.isPositive 
-                      ? "text-emerald-400 border-emerald-900/50 bg-emerald-950/25" 
+                      ? "bg-white/[0.1] text-white" 
                       : insight.isNegative 
-                      ? "text-[#E28090] border-[#4D1C26] bg-[#221014]" 
-                      : "text-neutral-400 border-neutral-800 bg-neutral-900/60"
+                      ? "bg-white/[0.05] text-white/55" 
+                      : "bg-white/[0.05] text-white/60"
                   }`}>
-                    {insight.isPositive ? <ArrowUp className="w-2.5 h-2.5 shrink-0 stroke-[2.5]" /> : null}
-                    {insight.isNegative ? <ArrowDown className="w-2.5 h-2.5 shrink-0 stroke-[2.5]" /> : null}
+                    {insight.isPositive ? <ArrowUp className="w-3 h-3 shrink-0 stroke-[2.2]" /> : null}
+                    {insight.isNegative ? <ArrowDown className="w-3 h-3 shrink-0 stroke-[2.2]" /> : null}
                     {insight.progression}
                   </span>
                 )}
                 
-                {/* Effort of the session's top set. Training to failure is a
-                    choice, not an error, so this is never shown in warning red. */}
+                {/* Effort of the session's top set. */}
                 {insight.rpe !== undefined && (
-                  <div className="inline-flex items-center gap-1.5 px-2 py-1 text-[10px] uppercase tracking-wider font-bold border rounded-md bg-neutral-900/60 border-neutral-800 text-neutral-300">
-                    <Activity className="w-3 h-3 text-neutral-400 shrink-0" strokeWidth={2.5} />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] uppercase tracking-wide font-semibold rounded-full bg-white/[0.06] text-white/75">
+                    <Activity className="w-3 h-3 text-white/50 shrink-0" strokeWidth={2.2} />
                     RPE {insight.rpe}
-                    {insight.rpe >= 10 && <span className="text-neutral-500">· failure</span>}
+                    {insight.rpe >= 10 && <span className="text-white/40">· failure</span>}
                   </div>
                 )}
                 
                 {/* PR / Warning Badge */}
                 {insight.isPR && (
-                  <div className="inline-flex items-center gap-1.5 text-[#FFD700] bg-amber-950/20 border border-amber-900/40 rounded-md px-2 py-1 text-[10px] uppercase tracking-wider font-bold">
+                  <div className="inline-flex items-center gap-1.5 bg-white text-black rounded-full px-3 py-1 text-[11px] uppercase tracking-wide font-bold">
                     <Trophy className="w-3 h-3 shrink-0" />
                     PR
                   </div>
                 )}
                 {insight.action === "Swap exercise variation" && !insight.isPR && (
-                  <div className="inline-flex items-center gap-1.5 bg-neutral-900/60 border border-amber-900/40 text-amber-500 px-2 py-1 text-[10px] uppercase tracking-wider font-bold rounded-md">
-                    <AlertTriangle className="w-3 h-3 shrink-0" />
+                  <div className="inline-flex items-center gap-1.5 bg-white/[0.07] text-white/70 px-3 py-1 text-[11px] uppercase tracking-wide font-semibold rounded-full">
+                    <AlertTriangle className="w-3 h-3 shrink-0 text-white/60" />
                     STALE
                   </div>
                 )}
