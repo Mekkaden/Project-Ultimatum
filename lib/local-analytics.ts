@@ -187,6 +187,15 @@ export function calcLocalChartData(): WeeklySetData[] {
 
 export type RecoveryState = "no-data" | "fresh" | "recovering" | "ready" | "stalled" | "under-recovering";
 
+export interface MuscleRecoveryEvidence {
+  exerciseName: string;
+  prevDate: string;
+  prevLoad: number;
+  lastDate: string;
+  lastLoad: number;
+  pct: number;
+}
+
 export interface MuscleRecovery {
   status: RecoveryState;
   /** % change in estimated 1RM between the last two sessions that trained it. */
@@ -198,6 +207,8 @@ export interface MuscleRecovery {
   /** Muscles still recovering from a recent session. */
   priority: "low" | "high";
   hasTrend: boolean;
+  /** Per-exercise session comparisons backing the status & trend. */
+  evidence?: MuscleRecoveryEvidence[];
 }
 
 // Hours a muscle stays in the "recovering" window after a hard session.
@@ -211,7 +222,7 @@ export function calcLocalRecovery(): Record<string, MuscleRecovery> {
   const now = Date.now();
   const weekMs = 7 * 24 * 60 * 60 * 1000;
 
-  const stats = new Map<Muscle, { setsThisWeek: number; lastTrained: number; trend: number[] }>();
+  const stats = new Map<Muscle, { setsThisWeek: number; lastTrained: number; trend: number[]; evidence: MuscleRecoveryEvidence[] }>();
 
   for (const { exerciseName, isCatalogueMovement, sets } of histories) {
     // Custom names would guess a muscle from a keyword ("Seated DB Shoulder
@@ -223,7 +234,7 @@ export function calcLocalRecovery(): Record<string, MuscleRecovery> {
     if (muscles.length === 0) continue;
 
     for (const muscle of muscles) {
-      const entry = stats.get(muscle) ?? { setsThisWeek: 0, lastTrained: 0, trend: [] };
+      const entry = stats.get(muscle) ?? { setsThisWeek: 0, lastTrained: 0, trend: [], evidence: [] };
       for (const set of sets) {
         const ts = Number(set.timestamp) || 0;
         if (!ts) continue;
@@ -246,14 +257,21 @@ export function calcLocalRecovery(): Record<string, MuscleRecovery> {
       byDay.set(day, Math.max(byDay.get(day) ?? 0, load));
     }
     const sessions = Array.from(byDay.entries())
-      .sort((a, b) => a[0].localeCompare(b[0]))
-      .map(([, load]) => load);
+      .sort((a, b) => a[0].localeCompare(b[0]));
     if (sessions.length >= 2) {
-      const prev = sessions[sessions.length - 2];
-      const last = sessions[sessions.length - 1];
+      const [prevDate, prev] = sessions[sessions.length - 2];
+      const [lastDate, last] = sessions[sessions.length - 1];
       const pct = prev > 0 ? ((last - prev) / prev) * 100 : 0;
       for (const muscle of muscles) {
         stats.get(muscle)!.trend.push(pct);
+        stats.get(muscle)!.evidence.push({
+          exerciseName,
+          prevDate,
+          prevLoad: Math.round(prev),
+          lastDate,
+          lastLoad: Math.round(last),
+          pct,
+        });
       }
     }
   }
@@ -297,6 +315,7 @@ export function calcLocalRecovery(): Record<string, MuscleRecovery> {
       netScore: hasTrend ? netScore : 0,
       setsThisWeek: entry.setsThisWeek,
       hoursSince,
+      evidence: entry.evidence,
       // Priority reflects what to do next, not just the colour: a fatigued
       // muscle and an untrained muscle both need attention first.
       priority:

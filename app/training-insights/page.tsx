@@ -6,7 +6,7 @@ import WeeklySetsChart, { WeeklySetData } from "@/components/WeeklySetsChart";
 import ExerciseInsightsList, { ExerciseInsight } from "@/components/ExerciseInsightsList";
 import { Muscle, MUSCLE_WEEKLY_TARGETS } from "@/lib/muscleMapping";
 import { CATALOGUE } from "@/lib/exercise-catalogue";
-import { Camera, Trash2 } from "lucide-react";
+import { Camera, Trash2, ChevronDown } from "lucide-react";
 import DotField from "@/components/DotField";
 import DecryptedText from "@/components/DecryptedText";
 import SleepInsightsModule from "@/components/SleepInsightsModule";
@@ -79,6 +79,7 @@ export default function TrainingInsightsPage() {
   const [recordsMatrix, setRecordsMatrix] = useState<Record<string, Record<number, {weight: number, unit: string}>>>({});
   const [goals, setGoals] = useState<TrainingGoal[]>([]);
   const [showHeatmapInfo, setShowHeatmapInfo] = useState(false);
+  const [expandedRecoveryMuscle, setExpandedRecoveryMuscle] = useState<string | null>(null);
 
   // Goal Modal State
   const [showGoalModal, setShowGoalModal] = useState(false);
@@ -357,10 +358,22 @@ export default function TrainingInsightsPage() {
                       Object.entries(muscleRecovery).map(([muscle, data]) => {
                         const tone = RECOVERY_TONE[data.status];
                         const hours = data.hoursSince === null ? null : Math.round(data.hoursSince);
+                        const isExpanded = expandedRecoveryMuscle === muscle;
+                        const reasonText =
+                          data.status === "no-data"
+                            ? "No primary movement logged for this muscle yet."
+                            : data.status === "under-recovering"
+                              ? `Average best-set load dropped ${data.netScore.toFixed(1)}% (below the -2.5% fatigue threshold), indicating residual fatigue.`
+                              : data.status === "recovering"
+                                ? `Last trained ${hours ?? 0}h ago — still inside the 48h recovery window${data.hasTrend ? ` (strength trend ${data.netScore >= 0 ? "+" : ""}${data.netScore.toFixed(1)}%)` : ""}.`
+                                : data.status === "fresh"
+                                  ? `Rested ${hours !== null && hours >= 24 ? `${Math.round(hours / 24)}d` : `${hours ?? 0}h`} (past 48h). Only 1 session logged so far — log another session to unlock strength trend.`
+                                  : `Rested ${hours !== null && hours >= 24 ? `${Math.round(hours / 24)}d` : `${hours ?? 0}h`} (past 48h) and strength held/improved (${data.netScore >= 0 ? "+" : ""}${data.netScore.toFixed(1)}%).`;
                         return (
                           <div
                             key={muscle}
-                            className={`w-full rounded-[32px] p-6 flex flex-col justify-between min-h-[140px] transition-all ${tone.card}`}
+                            onClick={() => setExpandedRecoveryMuscle(isExpanded ? null : muscle)}
+                            className={`w-full rounded-[32px] p-6 flex flex-col justify-between min-h-[140px] transition-all cursor-pointer select-none ${tone.card}`}
                           >
                             <div className="grid grid-cols-3 gap-2 w-full">
                               <div className="flex flex-col">
@@ -387,12 +400,84 @@ export default function TrainingInsightsPage() {
                               <div className={`text-4xl font-black uppercase tracking-tighter leading-none ${tone.title}`}>
                                 {muscle.replace("-", " ")}
                               </div>
-                              <div className={`text-[9px] font-bold uppercase tracking-widest text-right leading-tight ${tone.label}`}>
-                                {hours === null ? "Never trained" : hours < 24 ? `${hours}h ago` : `${Math.round(hours / 24)}d ago`}
-                                <br />
-                                {data.setsThisWeek} sets / 7d
+                              <div className={`text-[9px] font-bold uppercase tracking-widest text-right leading-tight flex flex-col items-end gap-1 ${tone.label}`}>
+                                <span>
+                                  {hours === null ? "Never trained" : hours < 24 ? `${hours}h ago` : `${Math.round(hours / 24)}d ago`}
+                                  <br />
+                                  {data.setsThisWeek} sets / 7d
+                                </span>
+                                <span className="inline-flex items-center gap-1 text-[9px] text-white/40">
+                                  <span>{isExpanded ? "Hide proof" : "Why?"}</span>
+                                  <ChevronDown size={11} className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                                </span>
                               </div>
                             </div>
+
+                            <AnimatePresence>
+                              {isExpanded && (
+                                <motion.div
+                                  initial={{ opacity: 0, height: 0 }}
+                                  animate={{ opacity: 1, height: "auto" }}
+                                  exit={{ opacity: 0, height: 0 }}
+                                  transition={{ duration: 0.18 }}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="overflow-hidden"
+                                >
+                                  <div className="mt-4 pt-4 border-t border-white/10 space-y-3 text-left">
+                                    <div>
+                                      <p className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1">
+                                        Why {tone.text}
+                                      </p>
+                                      <p className="text-xs text-white/80 leading-relaxed">
+                                        {reasonText}
+                                      </p>
+                                    </div>
+
+                                    <div className="rounded-xl bg-black/35 border border-white/[0.06] p-3">
+                                      <p className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1.5">
+                                        Metric &amp; Rules
+                                      </p>
+                                      <p className="text-[11px] text-white/60 leading-relaxed">
+                                        Compares your best set load (weight × reps, or reps for bodyweight) across your last 2 sessions per primary movement. Under-Recovering &lt; -2.5% · Recovering &lt; 48h · Ready ≥ 48h.
+                                      </p>
+                                    </div>
+
+                                    {data.evidence && data.evidence.length > 0 && (
+                                      <div className="space-y-1.5">
+                                        <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+                                          Session Proof ({data.evidence.length})
+                                        </p>
+                                        {data.evidence.map((ev) => (
+                                          <div
+                                            key={ev.exerciseName}
+                                            className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-xs"
+                                          >
+                                            <div className="min-w-0">
+                                              <p className="font-semibold text-white truncate">{ev.exerciseName}</p>
+                                              <p className="text-[10px] text-white/45">
+                                                {ev.prevDate} ({ev.prevLoad.toLocaleString()}) → {ev.lastDate} ({ev.lastLoad.toLocaleString()})
+                                              </p>
+                                            </div>
+                                            <span
+                                              className={`shrink-0 font-bold tabular-nums ${
+                                                ev.pct < -2.5
+                                                  ? "text-red-400"
+                                                  : ev.pct >= 0
+                                                    ? "text-emerald-400"
+                                                    : "text-white/70"
+                                              }`}
+                                            >
+                                              {ev.pct > 0 ? "+" : ""}
+                                              {ev.pct.toFixed(1)}%
+                                            </span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
                           </div>
                         );
                       })                    ) : (
