@@ -785,14 +785,14 @@ const EmptyProtocolState = ({ title, description, onConfigure }: { title: string
                       className="relative w-full min-h-[296px] flex flex-col justify-between overflow-hidden rounded-[3rem] p-6 select-none cursor-grab active:cursor-grabbing"
                       style={{
                         background: [
-                          "radial-gradient(78% 60% at 24% 18%, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.78) 38%, rgba(4, 6, 10, 0.25) 68%, transparent 100%)",
-                          "radial-gradient(65% 74% at 96% 24%, rgba(125, 211, 252, 0.65) 0%, rgba(56, 189, 248, 0.3) 48%, transparent 85%)",
-                          "radial-gradient(90% 70% at 10% 62%, rgba(56, 189, 248, 0.68) 0%, rgba(14, 165, 233, 0.28) 52%, transparent 88%)",
-                          "radial-gradient(120% 76% at 52% 98%, rgba(224, 242, 254, 0.95) 0%, rgba(186, 230, 253, 0.86) 38%, rgba(125, 211, 252, 0.6) 70%, rgba(14, 165, 233, 0.22) 90%, transparent 100%)",
+                          "radial-gradient(78% 60% at 24% 18%, rgba(4, 6, 10, 0.98) 0%, rgba(4, 6, 10, 0.8) 38%, rgba(4, 6, 10, 0.28) 68%, transparent 100%)",
+                          "radial-gradient(65% 74% at 96% 24%, rgba(125, 211, 252, 0.48) 0%, rgba(56, 189, 248, 0.22) 48%, transparent 85%)",
+                          "radial-gradient(90% 70% at 10% 62%, rgba(56, 189, 248, 0.5) 0%, rgba(14, 165, 233, 0.22) 52%, transparent 88%)",
+                          "radial-gradient(120% 76% at 52% 98%, rgba(186, 230, 253, 0.74) 0%, rgba(125, 211, 252, 0.62) 38%, rgba(56, 189, 248, 0.42) 70%, rgba(14, 165, 233, 0.16) 90%, transparent 100%)",
                           "#060911",
                         ].join(", "),
                         boxShadow:
-                          "inset 0 1px 1px rgba(255, 255, 255, 0.16), inset 0 0 22px rgba(224, 242, 254, 0.14), 0 18px 50px rgba(125, 211, 252, 0.26), 0 28px 60px rgba(0, 0, 0, 0.85)",
+                          "inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 0 22px rgba(186, 230, 253, 0.1), 0 18px 50px rgba(125, 211, 252, 0.18), 0 28px 60px rgba(0, 0, 0, 0.85)",
                       }}
                     >
                       {/* Subtle Aura Micro-Grain */}
