@@ -406,10 +406,31 @@ export default function TrainingInsightsPage() {
                                   <br />
                                   {data.setsThisWeek} sets / 7d
                                 </span>
-                                <span className="inline-flex items-center gap-1 text-[9px] text-white/40">
-                                  <span>{isExpanded ? "Hide proof" : "Why?"}</span>
-                                  <ChevronDown size={11} className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
-                                </span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setExpandedRecoveryMuscle(isExpanded ? null : muscle);
+                                  }}
+                                  className={`mt-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wide transition-all active:scale-95 ${
+                                    data.status === "under-recovering"
+                                      ? isExpanded
+                                        ? "bg-rose-500 text-white shadow-[0_4px_14px_rgba(244,63,94,0.4)]"
+                                        : "bg-rose-500/20 text-rose-200 hover:bg-rose-500/30"
+                                      : data.status === "ready"
+                                        ? isExpanded
+                                          ? "bg-emerald-400 text-black shadow-[0_4px_14px_rgba(52,211,153,0.38)]"
+                                          : "bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30"
+                                        : data.status === "no-data"
+                                          ? "bg-white/10 text-white/60 hover:bg-white/15"
+                                          : isExpanded
+                                            ? "bg-sky-400 text-black shadow-[0_4px_14px_rgba(56,189,248,0.38)]"
+                                            : "bg-sky-500/20 text-sky-200 hover:bg-sky-500/30"
+                                  }`}
+                                >
+                                  <span>{isExpanded ? "Hide Proof" : "Why?"}</span>
+                                  <ChevronDown size={13} className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                                </button>
                               </div>
                             </div>
 
