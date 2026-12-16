@@ -77,27 +77,27 @@ const MUSCLE_RULES: MappingRule[] = [
 // the programs are built on. Used by the heatmap and the trends chart so a
 // colour means "under / optimal / over" instead of "more is redder".
 export const MUSCLE_WEEKLY_TARGETS: Record<Muscle, { mev: number; mrv: number }> = {
-  chest: { mev: 8, mrv: 22 },
-  "front-delts": { mev: 6, mrv: 16 },
-  "side-delts": { mev: 8, mrv: 26 },
-  "rear-delts": { mev: 6, mrv: 22 },
-  lats: { mev: 10, mrv: 24 },
+  chest: { mev: 5, mrv: 22 },
+  "front-delts": { mev: 5, mrv: 16 },
+  "side-delts": { mev: 5, mrv: 26 },
+  "rear-delts": { mev: 5, mrv: 22 },
+  lats: { mev: 5, mrv: 24 },
   traps: { mev: 4, mrv: 20 },
   "lower-back": { mev: 3, mrv: 12 },
   abs: { mev: 4, mrv: 20 },
-  biceps: { mev: 6, mrv: 20 },
-  triceps: { mev: 6, mrv: 20 },
+  biceps: { mev: 5, mrv: 20 },
+  triceps: { mev: 5, mrv: 20 },
   forearms: { mev: 2, mrv: 14 },
-  quads: { mev: 8, mrv: 22 },
-  hamstrings: { mev: 6, mrv: 20 },
+  quads: { mev: 5, mrv: 22 },
+  hamstrings: { mev: 5, mrv: 20 },
   glutes: { mev: 4, mrv: 20 },
-  calves: { mev: 6, mrv: 22 },
+  calves: { mev: 5, mrv: 22 },
 };
 
 export type VolumeZone = "untrained" | "under" | "optimal" | "over";
 
 export function volumeZone(sets: number, muscle: Muscle): VolumeZone {
-  const { mev, mrv } = MUSCLE_WEEKLY_TARGETS[muscle] ?? { mev: 6, mrv: 20 };
+  const { mev, mrv } = MUSCLE_WEEKLY_TARGETS[muscle] ?? { mev: 5, mrv: 20 };
   if (sets <= 0) return "untrained";
   if (sets < mev) return "under";
   if (sets > mrv) return "over";
