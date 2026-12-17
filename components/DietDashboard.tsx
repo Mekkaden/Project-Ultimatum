@@ -42,6 +42,15 @@ export interface FoodEntry {
   mealType?: string;
 }
 
+export interface SavedMeal {
+  id: string;
+  name: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fats: number;
+}
+
 export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp, onUpdatePlan }: DietDashboardProps) {
   const router = useRouter();
   const plan: DietPlan = planProp || { calories: 2500, protein: 180, carbs: 250, fats: 70 };
@@ -93,6 +102,75 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
   const setQaCals = stateQA_Cals[1];
   
   const [qaName, setQaName] = useState("");
+  const [savedMeals, setSavedMeals] = useState<SavedMeal[]>([]);
+  const [showMealForm, setShowMealForm] = useState(false);
+  const [mealNameInput, setMealNameInput] = useState("");
+  const [mealCalsInput, setMealCalsInput] = useState("");
+  const [mealProInput, setMealProInput] = useState("");
+  const [mealCarbsInput, setMealCarbsInput] = useState("");
+  const [mealFatsInput, setMealFatsInput] = useState("");
+  const [justLoggedMealId, setJustLoggedMealId] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("ultimatum_saved_meals");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedMeals(parsed);
+      }
+    } catch {}
+  }, []);
+
+  const persistSavedMeals = (next: SavedMeal[]) => {
+    setSavedMeals(next);
+    try {
+      localStorage.setItem("ultimatum_saved_meals", JSON.stringify(next));
+    } catch {}
+  };
+
+  const handleCreateSavedMeal = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cals = parseInt(mealCalsInput) || 0;
+    const name = mealNameInput.trim();
+    if (!name || cals <= 0) return;
+    const pro = parseInt(mealProInput) || 0;
+    const carbs = parseInt(mealCarbsInput) || 0;
+    const fats = parseInt(mealFatsInput) || 0;
+    const created: SavedMeal = {
+      id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+      name,
+      calories: cals,
+      protein: pro,
+      carbs,
+      fats,
+    };
+    persistSavedMeals([created, ...savedMeals]);
+    setMealNameInput("");
+    setMealCalsInput("");
+    setMealProInput("");
+    setMealCarbsInput("");
+    setMealFatsInput("");
+    setShowMealForm(false);
+  };
+
+  const handleDeleteSavedMeal = (id: string) => {
+    persistSavedMeals(savedMeals.filter((m) => m.id !== id));
+  };
+
+  const handleSaveFromQuickAdd = () => {
+    const cals = parseInt(qaCals) || 0;
+    if (cals <= 0) return;
+    const created: SavedMeal = {
+      id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+      name: qaName.trim() || "Saved Meal",
+      calories: cals,
+      protein: parseInt(qaPro) || 0,
+      carbs: parseInt(qaCarbs) || 0,
+      fats: parseInt(qaFats) || 0,
+    };
+    persistSavedMeals([created, ...savedMeals]);
+    setActiveTab("meals");
+  };
   
   const stateQA_Pro = useState("");
   const qaPro = stateQA_Pro[0];
@@ -635,28 +713,34 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
             Quick Add
           </button>
           <button 
+            onClick={function() { setActiveTab("meals"); }}
+            className={"md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-b md:border-b-0 border-neutral-800 " + (activeTab === "meals" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950")}
+          >
+            My Meals
+          </button>
+          <button 
             onClick={function() { setActiveTab("history"); }}
-            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-b md:border-b-0 border-neutral-800 ${activeTab === "history" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
+            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-b md:border-b-0 md:border-r border-neutral-800 ${activeTab === "history" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
           >
             History
           </button>
           <button 
             onClick={function() { setActiveTab("search"); }}
             disabled={effectivelyOffline}
-            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-b md:border-b-0 md:border-r border-neutral-800 ${activeTab === "search" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"} ${effectivelyOffline ? "opacity-30 cursor-not-allowed" : ""}`}
+            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r md:border-b-0 border-neutral-800 ${activeTab === "search" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"} ${effectivelyOffline ? "opacity-30 cursor-not-allowed" : ""}`}
           >
             Database
           </button>
           <button 
             onClick={function() { setActiveTab("ai-text"); }}
-            className={`col-span-1 md:col-span-auto md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-neutral-800 md:border-none flex items-center justify-center gap-1.5 ${activeTab === "ai-text" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
+            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors border-r border-neutral-800 flex items-center justify-center gap-1.5 ${activeTab === "ai-text" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
           >
             <span>AI Text</span>
             <span className="text-white font-bold text-[9px] md:text-[10px] lowercase">pro</span>
           </button>
           <button 
             onClick={function() { setActiveTab("ai"); }}
-            className={`col-span-2 md:col-span-auto md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-1.5 ${activeTab === "ai" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
+            className={`md:flex-1 py-3 md:py-4 text-[9px] md:text-xs font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-1.5 ${activeTab === "ai" ? "bg-neutral-900 text-white" : "bg-black text-neutral-500 hover:bg-neutral-950"}`}
           >
             <span>AI Scan</span>
             <span className="text-white font-bold text-[9px] md:text-[10px] lowercase">pro</span>
@@ -778,12 +862,150 @@ export default function DietDashboard({ plan: planProp, isOffline: isOfflineProp
                   className="bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-white font-bold outline-none focus:border-neutral-500"
                 />
               </div>
-              <button 
-                onClick={handleQuickAdd}
-                className={`w-full px-6 py-4 rounded-[16px] font-black uppercase tracking-[0.2em] transition-all text-sm ${parseInt(qaCals) > 0 ? "bg-[#9ae62e] text-black shadow-sm hover:brightness-105 hover:scale-[1.02] active:scale-95" : "bg-[rgba(255,255,255,0.05)] text-neutral-600 border border-white/5"}`}
-              >
-                Log Food
-              </button>
+              <div className="flex gap-2.5">
+                <button 
+                  onClick={handleQuickAdd}
+                  className={`flex-1 px-6 py-4 rounded-[16px] font-black uppercase tracking-[0.2em] transition-all text-sm ${parseInt(qaCals) > 0 ? "bg-[#9ae62e] text-black shadow-sm hover:brightness-105 hover:scale-[1.01] active:scale-95" : "bg-[rgba(255,255,255,0.05)] text-neutral-600 border border-white/5"}`}
+                >
+                  Log Food
+                </button>
+                {parseInt(qaCals) > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleSaveFromQuickAdd}
+                    className="px-4 py-4 rounded-[16px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white/80 text-xs font-bold uppercase tracking-wider transition-all shrink-0"
+                  >
+                    Save Meal
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          )}
+          {activeTab === "meals" && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-400">
+                  Tap any meal to log it instantly
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowMealForm((v) => !v)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#9ae62e] text-black text-[11px] font-black uppercase tracking-wider hover:brightness-105 transition-all"
+                >
+                  <Plus size={13} />
+                  <span>{showMealForm ? "Close" : "New Meal"}</span>
+                </button>
+              </div>
+
+              {showMealForm && (
+                <form onSubmit={handleCreateSavedMeal} className="rounded-2xl bg-neutral-950 border border-neutral-800 p-4 space-y-3">
+                  <input
+                    type="text"
+                    value={mealNameInput}
+                    onChange={(e) => setMealNameInput(e.target.value)}
+                    placeholder="Meal Name * (e.g. Chicken & Rice)"
+                    className="w-full bg-[#111] border border-neutral-800 rounded-lg px-3.5 py-2.5 text-sm text-white font-semibold outline-none focus:border-neutral-500"
+                    required
+                  />
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <input
+                      type="number"
+                      value={mealCalsInput}
+                      onChange={(e) => setMealCalsInput(e.target.value)}
+                      placeholder="Calories *"
+                      className="bg-[#111] border border-neutral-800 rounded-lg px-3 py-2.5 text-sm text-white font-semibold outline-none focus:border-neutral-500"
+                      required
+                    />
+                    <input
+                      type="number"
+                      value={mealProInput}
+                      onChange={(e) => setMealProInput(e.target.value)}
+                      placeholder="Protein (g)"
+                      className="bg-[#111] border border-neutral-800 rounded-lg px-3 py-2.5 text-sm text-white font-semibold outline-none focus:border-neutral-500"
+                    />
+                    <input
+                      type="number"
+                      value={mealCarbsInput}
+                      onChange={(e) => setMealCarbsInput(e.target.value)}
+                      placeholder="Carbs (g)"
+                      className="bg-[#111] border border-neutral-800 rounded-lg px-3 py-2.5 text-sm text-white font-semibold outline-none focus:border-neutral-500"
+                    />
+                    <input
+                      type="number"
+                      value={mealFatsInput}
+                      onChange={(e) => setMealFatsInput(e.target.value)}
+                      placeholder="Fats (g)"
+                      className="bg-[#111] border border-neutral-800 rounded-lg px-3 py-2.5 text-sm text-white font-semibold outline-none focus:border-neutral-500"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-xl bg-[#9ae62e] text-black text-xs font-black uppercase tracking-[0.18em] hover:brightness-105 transition-all"
+                  >
+                    Save Meal
+                  </button>
+                </form>
+              )}
+
+              {savedMeals.length === 0 ? (
+                <div className="text-center text-neutral-500 py-8 text-xs font-bold uppercase tracking-widest">
+                  No saved meals yet. Tap &ldquo;New Meal&rdquo; to create one.
+                </div>
+              ) : (
+                <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1 custom-scrollbar">
+                  {savedMeals.map((meal) => {
+                    const isJustLogged = justLoggedMealId === meal.id;
+                    return (
+                      <div
+                        key={meal.id}
+                        onClick={() => {
+                          handleAddFood(meal.calories, meal.protein, meal.carbs, meal.fats, meal.name);
+                          setJustLoggedMealId(meal.id);
+                          setTimeout(() => {
+                            setJustLoggedMealId((prev) => (prev === meal.id ? null : prev));
+                          }, 1200);
+                        }}
+                        className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-neutral-900/50 hover:bg-neutral-900/80 border border-white/[0.07] cursor-pointer transition-all active:scale-[0.99]"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-bold text-white truncate">{meal.name}</div>
+                          <div className="text-[11px] font-semibold text-neutral-400 mt-1 flex flex-wrap items-center gap-2">
+                            <span className="text-[#9ae62e] font-bold">{meal.calories} kcal</span>
+                            <span>·</span>
+                            <span>{meal.protein}g P</span>
+                            <span>·</span>
+                            <span>{meal.carbs}g C</span>
+                            <span>·</span>
+                            <span>{meal.fats}g F</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span
+                            className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${
+                              isJustLogged
+                                ? "bg-[#9ae62e] text-black"
+                                : "bg-white/[0.08] text-white"
+                            }`}
+                          >
+                            {isJustLogged ? "Logged!" : "+ Log"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteSavedMeal(meal.id);
+                            }}
+                            className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-red-400 hover:bg-red-950/30 transition-colors"
+                            title="Delete saved meal"
+                          >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </motion.div>
           )}
 
