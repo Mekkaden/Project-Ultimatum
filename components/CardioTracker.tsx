@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Activity, Heart, Clock, Zap, Target, Edit2 } from "lucide-react";
+import { Activity, Heart, Clock, Zap, Target, Edit2, Trash2 } from "lucide-react";
 
 const CARDIO_SPLITS = [
   { id: "2-day", title: "Minimalist", days: 2, minsPerDay: 45, desc: "2x 45m Intense / HIIT" },
@@ -9,12 +9,36 @@ const CARDIO_SPLITS = [
   { id: "7-day", title: "Daily", days: 7, minsPerDay: 20, desc: "7x 20m Active Recovery" },
 ];
 
+const MODALITIES = ["Incline Walk", "Run", "Bike", "Row", "Sports"] as const;
+type CardioIntensity = "Zone 2" | "HIIT";
+type CardioModality = typeof MODALITIES[number];
+
+interface CardioSession {
+  timestamp: number;
+  minutes: number;
+  intensity?: CardioIntensity;
+  modality?: CardioModality;
+}
+
 export default function CardioTracker() {
   const [selectedSplit, setSelectedSplit] = useState(CARDIO_SPLITS[1]);
   const [isEditingProtocol, setIsEditingProtocol] = useState(false);
   const [logMinutes, setLogMinutes] = useState("");
+  const [intensity, setIntensity] = useState<CardioIntensity>("Zone 2");
+  const [modality, setModality] = useState<CardioModality>("Incline Walk");
+  const [recentSessions, setRecentSessions] = useState<CardioSession[]>([]);
   const [weeklyMinutes, setWeeklyMinutes] = useState(0);
   const [isHoveringDial, setIsHoveringDial] = useState(false);
+
+  const syncFromHistory = (history: CardioSession[]) => {
+    const now = Date.now();
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+    const recent = history
+      .filter((entry) => now - entry.timestamp < sevenDaysMs)
+      .sort((a, b) => b.timestamp - a.timestamp);
+    setRecentSessions(recent);
+    setWeeklyMinutes(recent.reduce((sum, entry) => sum + Number(entry.minutes || 0), 0));
+  };
 
   useEffect(() => {
     try {
@@ -23,18 +47,19 @@ export default function CardioTracker() {
         const found = CARDIO_SPLITS.find(s => s.id === savedSplitId);
         if (found) {
           setSelectedSplit(found);
+          if (found.id === "2-day") setIntensity("HIIT");
         }
       }
-      
+
+      const lastModality = localStorage.getItem("ultimatum_cardio_last_modality") as CardioModality | null;
+      if (lastModality && MODALITIES.includes(lastModality)) {
+        setModality(lastModality);
+      }
+
       const historyRaw = localStorage.getItem("ultimatum_cardio_history");
       if (historyRaw) {
-        const history = JSON.parse(historyRaw);
-        const now = Date.now();
-        const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-        const recentMins = history.reduce((sum: number, entry: any) => {
-          return (now - entry.timestamp < sevenDaysMs) ? sum + Number(entry.minutes) : sum;
-        }, 0);
-        setWeeklyMinutes(recentMins);
+        const history: CardioSession[] = JSON.parse(historyRaw);
+        syncFromHistory(Array.isArray(history) ? history : []);
       }
     } catch {}
   }, []);
@@ -52,12 +77,28 @@ export default function CardioTracker() {
 
     try {
       const historyRaw = localStorage.getItem("ultimatum_cardio_history");
-      const history = historyRaw ? JSON.parse(historyRaw) : [];
-      history.push({ timestamp: Date.now(), minutes: mins });
+      const history: CardioSession[] = historyRaw ? JSON.parse(historyRaw) : [];
+      history.push({
+        timestamp: Date.now(),
+        minutes: mins,
+        intensity,
+        modality,
+      });
       localStorage.setItem("ultimatum_cardio_history", JSON.stringify(history));
-      
-      setWeeklyMinutes(prev => prev + mins);
+      localStorage.setItem("ultimatum_cardio_last_modality", modality);
+      syncFromHistory(history);
       setLogMinutes("");
+    } catch {}
+  };
+
+  const handleDeleteSession = (timestamp: number) => {
+    try {
+      const historyRaw = localStorage.getItem("ultimatum_cardio_history");
+      if (!historyRaw) return;
+      const history: CardioSession[] = JSON.parse(historyRaw);
+      const next = history.filter((entry) => entry.timestamp !== timestamp);
+      localStorage.setItem("ultimatum_cardio_history", JSON.stringify(next));
+      syncFromHistory(next);
     } catch {}
   };
 
@@ -65,18 +106,11 @@ export default function CardioTracker() {
     try {
       const historyRaw = localStorage.getItem("ultimatum_cardio_history");
       if (historyRaw) {
-        const history = JSON.parse(historyRaw);
+        const history: CardioSession[] = JSON.parse(historyRaw);
         if (history.length > 0) {
-          history.pop(); // Remove last entry
+          history.pop();
           localStorage.setItem("ultimatum_cardio_history", JSON.stringify(history));
-          
-          // Recalculate
-          const now = Date.now();
-          const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-          const recentMins = history.reduce((sum: number, entry: any) => {
-            return (now - entry.timestamp < sevenDaysMs) ? sum + Number(entry.minutes) : sum;
-          }, 0);
-          setWeeklyMinutes(recentMins);
+          syncFromHistory(history);
         }
       }
     } catch {}
@@ -208,9 +242,29 @@ export default function CardioTracker() {
       </div>
 
       {/* Minimalist Log Input */}
-      <form onSubmit={handleLogCardio} className="w-full max-w-sm relative z-20 mb-24">
+      <form onSubmit={handleLogCardio} className="w-full max-w-sm relative z-20 mb-14 flex flex-col items-center gap-3">
+        {/* Intensity Segmented Toggle */}
+        <div className="inline-flex items-center p-1 rounded-full bg-[#111] border border-white/10">
+          {(["Zone 2", "HIIT"] as const).map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => setIntensity(opt)}
+              className={`px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${
+                intensity === opt
+                  ? opt === "HIIT"
+                    ? "bg-[#E11D48] text-white shadow-sm"
+                    : "bg-white text-black shadow-sm"
+                  : "text-neutral-500 hover:text-white"
+              }`}
+            >
+              {opt}
+            </button>
+          ))}
+        </div>
+
         <div 
-          className="relative flex items-center bg-[#111] border border-[#222] rounded-full p-1 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] focus-within:border-red-900/50 transition-colors"
+          className="w-full relative flex items-center bg-[#111] border border-[#222] rounded-full p-1 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)] focus-within:border-red-900/50 transition-colors"
         >
           <input
             type="number"
@@ -227,9 +281,27 @@ export default function CardioTracker() {
             LOG
           </button>
         </div>
+
+        {/* Modality 1-tap Pills */}
+        <div className="w-full flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar justify-start sm:justify-center">
+          {MODALITIES.map((mod) => (
+            <button
+              key={mod}
+              type="button"
+              onClick={() => setModality(mod)}
+              className={`shrink-0 px-3 py-1 rounded-full text-[10px] font-semibold transition-all ${
+                modality === mod
+                  ? "bg-white/15 text-white border border-white/25"
+                  : "bg-[#111] text-neutral-500 border border-white/[0.06] hover:text-neutral-300"
+              }`}
+            >
+              {mod}
+            </button>
+          ))}
+        </div>
         
         {weeklyMinutes > 0 && (
-          <div className="absolute -bottom-10 left-0 right-0 flex justify-center animate-in fade-in zoom-in duration-300">
+          <div className="flex justify-center pt-1">
             <button
               type="button"
               onClick={handleUndoLast}
@@ -240,6 +312,50 @@ export default function CardioTracker() {
           </div>
         )}
       </form>
+
+      {/* Recent Sessions (Below the fold 7-day log) */}
+      {recentSessions.length > 0 && (
+        <div className="w-full max-w-md mx-auto px-4 mb-16">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 mb-3 text-center">
+            Recent Sessions · 7 Days
+          </p>
+          <div className="space-y-2">
+            {recentSessions.map((session) => {
+              const dayLabel = new Date(session.timestamp).toLocaleDateString("en-US", {
+                weekday: "short",
+              });
+              const sessionIntensity = session.intensity || "Zone 2";
+              const sessionModality = session.modality || "Cardio";
+              return (
+                <div
+                  key={session.timestamp}
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#111111] border border-white/[0.06]"
+                >
+                  <span className="text-xs font-medium text-neutral-300 truncate">
+                    <span className="text-neutral-500">{dayLabel}</span>
+                    {" · "}
+                    <span className="text-white font-semibold">{session.minutes}m</span>
+                    {" · "}
+                    <span className={sessionIntensity === "HIIT" ? "text-rose-400" : "text-neutral-300"}>
+                      {sessionIntensity}
+                    </span>
+                    {" · "}
+                    <span className="text-neutral-400">{sessionModality}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteSession(session.timestamp)}
+                    aria-label="Delete cardio session"
+                    className="w-7 h-7 rounded-full flex items-center justify-center text-neutral-600 hover:text-rose-400 hover:bg-rose-950/30 transition-colors shrink-0"
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Streamlined Intel Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl mx-auto px-6 mb-20">
